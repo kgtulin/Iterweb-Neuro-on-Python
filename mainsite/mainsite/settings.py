@@ -12,6 +12,21 @@ https://docs.djangoproject.com/en/5.1/ref/settings/
 
 from pathlib import Path
 
+import os
+from dotenv import load_dotenv
+
+# Загрузка переменных из .env
+load_dotenv()
+
+
+SERVER_DATA={
+    "host": os.getenv("APP_HOST"),
+    "url": os.getenv("APP_URL"),
+    "telegram_bot_id": os.getenv("TELEGRAM_BOT_ID"),
+}
+
+
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -25,8 +40,11 @@ SECRET_KEY = 'django-insecure-9^o+^@^%(gcd4hw72dmk79u1v^$j&o98h*vjs+b%u#e)yh$f9o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "46d5-192-121-87-182.ngrok-free.app", "46d5-192-121-87-182.ngrok-free.app:8000", "46d5-192-121-87-182.ngrok-free.app:80"]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://46d5-192-121-87-182.ngrok-free.app",
+]
 
 # Application definition
 
@@ -76,11 +94,14 @@ WSGI_APPLICATION = 'mainsite.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',  # Указываем MySQL как движок
+        'NAME': os.getenv("DB_NAME"), # Имя базы данных
+        'USER': os.getenv("DB_USER"), # Пользователь бpython manage.py clearcacheазы данных
+        'PASSWORD': os.getenv("DB_PASS"), # Пароль пользователя
+        'HOST': os.getenv("DB_HOST", "LOCALHOST"), # Хост базы данных (обычно localhost)
+        'PORT': os.getenv("DB_PORT", 3306), # Порт MySQL (по умолчанию 3306)
     }
 }
-
 
 # Password validation
 # https://docs.djangoproject.com/en/5.1/ref/settings/#auth-password-validators
@@ -116,7 +137,18 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/5.1/howto/static-files/
 
-STATIC_URL = 'static/'
+
+# URL, по которому доступны статические файлы
+STATIC_URL = '/static/'
+
+# Папка для сборки статических файлов
+STATIC_ROOT = BASE_DIR / 'static_root'
+
+# Дополнительные директории с статическими файлами
+STATICFILES_DIRS = [
+    BASE_DIR / 'static',  # Пример: глобальная папка static в корне проекта
+]
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field

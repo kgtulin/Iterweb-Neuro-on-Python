@@ -1,0 +1,20 @@
+{% extends 'home/main_layout.html' %}
+
+{% block content %}
+<div class="main_page">
+
+    <div class="block">
+        <div class="block_header">Успешная оплата</div>
+        <div class="block_body">
+            Вы успешно оплатили подписку <b>{{subscription}}</b>
+            <p>Деньги будут зачислены на счет в течение 1-2 минут.</p>
+            <p>Вам придет уведомление в Telegram.</p>
+
+            <p>Если деньги не зачисляются в течение 15 минут, <a href="https://t.me/kgtulin" target="_blank">свяжитесь с нами</a>.</p>
+
+            <button onclick="window.open('/', '_self')">Вернуться на главную</button>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

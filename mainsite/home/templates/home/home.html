@@ -1,1 +1,134 @@
-<h1>Home</h1>
+{% extends "home/main_layout.html" %}
+
+{% block content %}
+
+    <div class="main_page">
+
+        <div class="info">
+
+            <div class="block">
+                <div class="block_header">ChatGPT в России</div>
+                <div class="block_body">
+                    Мы предоставляем безлимитный доступ к ChatGTP в России через приложение Telegram.
+
+                    <ul style="list-style-image: url(/static/pic/check_mark.png); padding-left:22px">
+                        <li>Новейшая версия нейронной сети.</li>
+                        <li>Без использования VPN.</li>
+                        <li>Без зарубежного телефона.</li>
+                        <li>Без иностранной пластиковой карты.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="block">
+                <div class="block_header">Подписка</div>
+                <div class="block_body">
+                    {% if user %}
+
+                        <p><b>{{user.name}}</b> ({{ user.login }}) <button onclick="window.open('{{ url }}/logoff', '_self')">Выход</button></p>
+                        <p>
+                            {% if subscriptions|length > 0%}
+                                Активные подписки:
+                                <ul>
+                                    {% for s in subscriptions %}
+                                        <li><b>{{s}}</b></li>
+                                    {% endfor %}
+                                </ul>
+                            {% else %}
+                                <b>У вас нет активных подписок</b>
+                            {% endif %}
+                        </p>
+
+                    {% else %}
+                            <p>Вы не авторизованы <a href="https://oauth.telegram.org/auth?bot_id={{server_data.telegram_bot_id}}&origin={{server_data.url}}&return_to={{server_data.url}}/auth&request_access=write"><b>войти через Telegram</b></a></p>
+
+                    {% endif%}
+
+
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="block">
+                <div class="block_header">Тарифы</div>
+                <div class="block_body">
+
+                    <p>Тарифы на доступ к сервису ChatGPT из России через Telegram.</p>
+                    <p>Новая подписка прибавляется к существующей активной.</p>
+
+
+                    <div class="tariffs">
+                        {% for neural in neural_networks  %}
+
+                            <div class="neural">{{neural.title}}</div>
+
+                            <div class="header">Тариф</div>
+                            <div class="header">Стоимость</div>
+                            <div class="header">Экономия</div>
+                            <div class="header">&nbsp;</div>
+
+
+                            {% for tariff in neural.tariffs %}
+
+                                <div class="cell">{{ tariff.title }}</div>
+                                <div class="cell">{{ tariff.cost }} руб.</div>
+                                <div class="cell">{{ tariff.economy }} руб.</div>
+                                <div class="cell">
+
+
+                                    {% if user %}
+                                        <button onclick="window.open('/payment_from_site?tariff_id={{tariff.id }}&user={{user.telegram_id}}', '_self')">Оплатить подписку</button>
+                                    {% else %}
+                                        <button disabled="true" title="Войдите для оплаты подписки">Войдите для оплаты</button>
+                                    {%endif%}
+
+                                </div>
+                            {%endfor %}
+
+                        {% endfor %}
+                    </div>
+
+                    <p>Доступ к сервису открывается сразу после оплаты.</p>
+                    <p>При непредвиденной задержке <a href="https://t.me/kgtulin" target="_blank"><b>напишите нам</b></a>.</p>
+
+                </div>
+            </div>
+
+            <br/>
+
+            <div class="block">
+                <div class="block_header">Контакты</div>
+                <div class="block_body">
+                    <p>
+                        Наш <a href="https://t.me/InterWebNeuroBot" target="_blank"><b>Telegram бот</b></a>
+                    </p>
+
+                    <p>
+                        E-Mail: <a href="mailto:info@interweb.agency"><b>info@interweb.agency</b></a>
+                    </p>
+
+                    <p>
+                        Наш <a href="https://t.me/kgtulin" target="_blank"><b>чат поддержки</b></a>
+                    </p>
+
+                    <p>
+                        Тулин Константин Георгиевич, ИНН: 344306389949
+                    </p>
+
+                </div>
+            </div>
+
+
+
+        </div>
+
+        <div class="promo">
+            <div style="width:100%; height:100%; background-image:url(/static/pic/promo.jpg); background-size:cover; background-position: center center">&nbsp;</div>
+        </div>
+
+    </div>
+
+{% endblock %}

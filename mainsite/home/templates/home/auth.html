@@ -1,0 +1,60 @@
+{% extends "home/main_layout.html" %}
+
+{%block head%}
+<script>
+    const baseUrl="{{server_data.url}}";
+    const data=window.location.hash.substring(1);
+
+    $(document).ready(async function() {
+        console.log(await sendLoginData());
+        $("#header").text("Авторизовано");
+        window.open("/", "_self");
+    });
+
+
+    async function sendLoginData(){
+
+        const url=baseUrl+"/oauth";
+
+        console.log(url);
+
+        // Получаем данные после символа #
+        const hashData = window.location.hash.substring(1); // Убираем символ #
+        const params = new URLSearchParams(hashData);
+
+        // Получаем значение tgAuthResult Декодирование Base64
+        const decodedData = atob(params.get('tgAuthResult'));
+
+
+        let myHeaders = new Headers(); // Currently empty
+        myHeaders.set("Content-Type", "application/json");
+        myHeaders.set("X-CSRFToken", "{{csrf_token}}");
+
+        const res = await fetch(url, {
+            method: "POST",
+            body: decodedData,
+            headers: myHeaders
+        })
+
+        if(res.status!=200){
+            console.log(await res.text());
+            throw new Error("Ошибка загрузки данных");
+        }
+
+        const result = await res.json();
+
+        if(result.success===true){
+            return result.data;
+        }
+        else
+            return null;
+    }
+</script>
+{%endblock%}
+
+{% block content%}
+<div class="main_page">    
+    <h1 id="header">Авторизация в Telegram...</h1>
+
+</div>
+{%endblock%}

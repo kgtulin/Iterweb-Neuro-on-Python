@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InterWeb Neuro</title>
+    <link rel="stylesheet" href="/static/styles/main.css">
+
+    <link rel="icon" href="/static/favicon.ico" sizes="any"><!-- 32×32 -->
+    <link rel="icon" href="/static/pic/icon/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/static/pic/icon/180x180.png"><!-- 180×180 -->
+    <link rel="manifest" href="/static/manifest.webmanifest">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+
+    {%block head%}{%endblock%}
+
+
+</head>
+
+<body>
+<div style="display:flex; flex-direction: column; height: 100vh">
+
+    <div class="site-header">
+        <div class="chat-gpt"><img src="/static/pic/chatgpt.png"/></div>
+        <div class="left-lines"><img src="/static/pic/leftlines.png"/></div>
+        <div class="logo"><a href="/"><img src="/static/pic/logo.png"/></a></div>
+        <div class="right-lines"><img src="/static/pic/rightlines.png"/></div>
+        <div class="telegram"><img src="/static/pic/telegram.png"/></div>
+    </div>
+
+    <div class="vspacer"></div>
+
+    <div style="flex-grow: 2;">
+        {%block content%}{%endblock%}
+    </div>
+
+
+
+
+    <div class="vspacer"></div>
+
+    <div class="copyright">
+        Copyright &copy; InterWeb 2024.<br/>
+        <a href="/oferta" style="color:white">Публичная оферта</a>
+    </div>
+
+</div>
+</body>
+</html>

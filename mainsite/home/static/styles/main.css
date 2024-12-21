@@ -1,0 +1,231 @@
+:root {
+    --main-margin: 8px;
+    --main-font-size: 1em;
+}
+
+body {margin:0px; padding:0px; background-color: white; margin-left:var(--main-margin); margin-right: var(--main-margin); }
+
+
+div.site-header {
+    flex-basis: 120px; background:white; display:flex; flex-direction: row;  align-items: center;
+}
+
+.site-header .chat-gpt {
+    flex-basis: 58px;
+    width:58px;
+}
+
+.site-header .left-lines {
+    display:none; flex-grow: 1; text-align:right; margin-right:var(--main-margin); margin-left:var(--main-margin);
+}
+
+.site-header .logo {
+    flex-basis: 269px;
+    flex-grow: 2;
+    text-align: center;
+}
+
+.site-header .right-lines {
+    display:none; flex-grow: 1; text-align:left; margin-left: var(--main-margin); margin-left:var(--main-margin);
+}
+
+.site-header.telegram {
+    flex-basis: 58px
+}
+
+.site-pluses {
+    flex-basis: 28px; display:flex; flex-direction: row; flex-wrap: wrap; box-sizing: border-box;
+}
+
+.site-pluses .plus {
+    flex: 1 0 50%; min-height: 30px; min-width: 270px;
+}
+
+.site-pluses .plus .cnt {
+    min-height: 24px;
+    background-color:black;
+    color:white;
+    font-family: "Arial Black";
+    font-size: var(--main-font-size);
+    padding-top:6px;
+    padding-left: 30px;
+    background-image: url(/pic/check_mark_plus.png);
+    background-repeat: no-repeat;
+    background-position: 6px 0px;
+}
+
+.site-pluses .plus1 .cnt {
+    margin-right:calc(var(--main-margin)/2);
+    margin-bottom:var(--main-margin);
+}
+
+.site-pluses .plus2 .cnt{
+    margin-left:calc(var(--main-margin)/2);
+    margin-bottom:var(--main-margin);
+}
+
+.site-pluses .plus3 .cnt{
+    margin-right:calc(var(--main-margin)/2);
+}
+
+.site-pluses .plus4 .cnt {
+    margin-left:calc(var(--main-margin)/2);
+}
+
+
+@media (min-width: 1180px) {
+
+    .site-header .left-lines {
+        display:block;
+    }
+
+    .site-header .logo {
+        flex-basis: 269px;
+        flex-grow: 0;
+    }
+
+    .site-header .right-lines {
+        display:block;
+    }
+
+    .site-pluses .plus {
+        background-color:white; flex: 1 0 25%; min-height: 28px; min-width: 270px;
+    }
+
+    .site-pluses .plus1 .cnt {
+        margin-left:0px;
+        margin-right:calc(var(--main-margin)/2);
+        margin-bottom: 0px;
+    }
+
+    .site-pluses .plus2 .cnt{
+        margin-left:calc(var(--main-margin)/2);
+        margin-right:calc(var(--main-margin)/2);
+    }
+
+    .site-pluses .plus3 .cnt{
+        margin-left:calc(var(--main-margin)/2);
+        margin-right:calc(var(--main-margin)/2);
+    }
+
+    .site-pluses .plus4 .cnt {
+        margin-left:calc(var(--main-margin)/2);
+        margin-right: 0px;
+    }
+
+    .site-pluses .plus .cnt {
+        margin-bottom: 0px;
+    }
+}
+
+.copyright {
+    padding-top:5px;
+    padding-bottom:5px;
+    flex-basis:25px; background:black;
+    font-family: "Arial Black";
+    font-size:var(--main-font-size);
+    color:white;
+    text-align: center;
+}
+
+
+.vspacer {
+    flex-basis: var(--main-margin);
+    flex-shrink: 0;
+}
+
+.block {
+    width:100%;
+}
+
+.block_header {
+    color:white;
+    font-family: "Arial Black";
+    font-size:calc(var(--main-font-size) - 0.25em );
+    background-color:black;
+    padding-left: 6px;
+    padding-top:2px;
+    height:16px;
+}
+
+.block_body {
+    border: 2px solid black;
+    padding: 10px;
+    font-family: Arial;
+    font-size: var(--main-font-size);
+}
+
+.main_page {
+    display: flex;
+    flex-direction: row;
+}
+
+
+.main_page .info {
+    flex-basis: 100%; margin-right:0px;
+}
+
+.main_page .promo {
+    display: none;
+}
+
+@media (min-width: 1180px){
+    .main_page .info {
+        flex-basis: 50%;
+        margin-right:var(--main-margin);
+    }
+
+    .main_page .promo {
+        flex-basis: 50%;
+        display: block;
+    }
+
+}
+
+
+.tariffs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 100%;
+    gap:5px;
+}
+
+.tariffs .header {
+    font-weight: bold;
+    background-color: #a8a8a8;
+    padding:8px;
+}
+
+.tariffs .cell {
+    padding: 8px;
+    text-align: left;
+    background-color: #d6d6d6;
+}
+
+.tariffs .neural {
+    grid-column: span 4;
+    text-align:left;
+    font-weight: bold;
+    padding:8px;
+    background-color: white;
+}
+
+
+.payment_summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 100%;
+    gap:3px;
+}
+
+.payment_summary .header {
+    font-weight: bold;
+    background-color: #a8a8a8;
+    padding:5px;
+}
+
+.payment_summary .cell {
+    padding: 5px;
+    text-align: left;
+    background-color: #d6d6d6;
+}

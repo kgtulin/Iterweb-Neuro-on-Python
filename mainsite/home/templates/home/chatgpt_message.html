@@ -1,0 +1,24 @@
+{%extends "home/main_layout.html" %}
+
+{% load static %}
+
+{% block title %}Сообщение от ChatGPT{% endblock %}
+
+{% block content %} 
+<div class="main_page">
+    <div class="block">
+        <div class="block_header">Сообщение от ChatGPT</div>
+        <div class="block_body">
+
+            <p><b>Запрос:</b></p>
+            <p><%= question %></p>
+            <ul>
+                <p><b>Ответ:</b></p>
+                <p><%- answer %></p>
+            </ul>
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

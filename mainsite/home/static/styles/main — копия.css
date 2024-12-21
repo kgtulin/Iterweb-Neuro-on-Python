@@ -1,0 +1,87 @@
+:root {
+    --main-margin: 10px;
+}
+
+body {margin:0px; padding:0px; background-color: white}
+
+
+div.site-header {
+    margin-left:var(--main-margin); margin-right: var(--main-margin); flex-basis: 120px; background:white; display:flex; flex-direction: row;  align-items: center
+}
+
+.site-header .chat-gpt {
+    flex-basis: 58px;
+    width:58px;
+}
+
+.site-header .left-lines {
+    display:none; flex-grow: 1; text-align:right; margin-right:var(--main-margin); margin-left:var(--main-margin);
+}
+
+.site-header .logo {
+    flex-basis: 269px;
+    flex-grow: 2;
+    text-align: center;
+}
+
+.site-header .right-lines {
+    display:none; flex-grow: 1; text-align:left; margin-left: var(--main-margin); margin-left:var(--main-margin);
+}
+
+.site-header.telegram {
+    flex-basis: 58px
+}
+
+.site-pluses {
+    background-color:white; flex-basis: 30px; display:flex; flex-direction: row; flex-wrap: wrap; box-sizing: border-box;
+}
+
+.site-pluses .plus {
+    color:white; flex: 1 0 calc(50% - 12px); min-height: 30px; min-width: 270px; background-color:black; margin:6px;
+}
+
+.site-pluses .plus1 {
+}
+
+.site-pluses .plus2 {
+
+}
+
+.site-pluses .plus3 {
+
+}
+
+.site-pluses .plus4 {
+}
+
+
+@media (min-width: 1050px) {
+
+    .site-header .left-lines {
+        display:block; flex-grow: 1; text-align:right; margin-right:var(--main-margin); margin-left:var(--main-margin);
+    }
+
+    .site-header .logo {
+        flex-basis: 269px;
+        flex-grow: 0;
+    }
+
+
+    .site-header .right-lines {
+        display:block; flex-grow: 1; text-align:left; margin-left: var(--main-margin); margin-left:var(--main-margin);
+    }
+
+    .site-pluses .plus {
+        color:white; flex: 1 0 calc(25% - 12px); min-height: 30px; min-width: 270px; background-color:black; margin-bottom: 0px; margin-left:6px; margin-right: 6px;
+    }
+
+    .site-pluses .plus1 {
+        margin-left: var(--main-margin);
+        flex: 1 0 calc(25% - var(--main-margin) - 6px);
+    }
+
+    .site-pluses .plus4 {
+        margin-right: var(--main-margin);
+        flex: 1 0 calc(25% - var(--main-margin) - 6px);
+    }
+}
