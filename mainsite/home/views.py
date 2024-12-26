@@ -17,6 +17,7 @@ from django.shortcuts import redirect, render
 
 from home.tariff import get_tariffs
 from home.tools import con_log
+from home import telegram_bot
 from mainsite.settings import SERVER_DATA
 
 import markdown
@@ -24,11 +25,16 @@ from markdown.extensions.codehilite import CodeHiliteExtension
 from markdown.treeprocessors import Treeprocessor
 from markdown.postprocessors import Postprocessor
 
+import asyncio
+from asgiref.sync import sync_to_async, async_to_sync
+
+from home.telegram_bot import telegram_bot
+
 
 def get_active_subscriptions(user:User) -> List[str]:
     result = []
     for neural_network in NeuralNetwork.objects.all():
-        if(check_subscription(user, neural_network)):
+        if(async_to_sync(check_subscription)(user, neural_network)):
             result.append( get_subscription_period(user, neural_network) )
 
     return result
@@ -48,8 +54,8 @@ def home(request):
     user:User|None = None
 
     if request.session.get("user") is not None:
-        if check_user_from_id(request.session.get("user")["telegram_id"]):
-            user = get_user_from_id(request.session.get("user")["telegram_id"])
+        if async_to_sync(check_user_from_id)(request.session.get("user")["telegram_id"]):
+            user = async_to_sync(get_user_from_id)(request.session.get("user")["telegram_id"])
 
     subscriptions: list[str] = []
 
@@ -84,9 +90,8 @@ def auth(request):
 
 def o_auth(request: HttpRequest) :
 
-    con_log("Cession", request.session)
-
     body = json.loads(request.body)
+
     data = {key: value for key, value in body.items() if key != 'hash'}
 
     hash = body.get('hash')
@@ -103,10 +108,10 @@ def o_auth(request: HttpRequest) :
 
         user:User
 
-        if check_user_from_id(data["id"]):
-            user = get_user_from_id(data["id"])
+        if async_to_sync(check_user_from_id)(data["id"]):
+            user = async_to_sync(get_user_from_id)(data["id"])
         else:
-            user = create_user_from_id(data["id"], data["username"], data["first_name"]);
+            user = async_to_sync(create_user_from_id)(data["id"], data["username"], data["first_name"]);
 
         request.session["user"] = {"id":user.pk, "telegram_id": int(data["id"]), "name": user.name, "login": data["username"]}
 
@@ -129,11 +134,11 @@ def payment_from_site(request:HttpRequest):
     
     
     if telegram_id is not None:
-        user = get_user_from_id(telegram_id)
+        user = async_to_sync(get_user_from_id)(telegram_id)
     else:
         return redirect("/")
     
-    if not check_user_from_id(telegram_id):
+    if not async_to_sync(check_user_from_id)(telegram_id):
         return redirect("/")
     
     tariff = Tariff.objects.get(id=request.GET.get("tariff_id", None))
@@ -162,8 +167,6 @@ def payment_confirm(request:HttpRequest):
 
     # Вычисление хэша MD5
     hash_string = f"{robokassa_login}:{sum}:{invoice.pk}:{os.getenv('ROBOKASSA_PASSWORD1')}"
-
-    con_log("********", hash_string, "******    ****")
 
     hash = hashlib.md5(hash_string.encode()).hexdigest()
 
@@ -216,12 +219,12 @@ def payment_result(request:HttpRequest) -> HttpResponse:
         con_log("Error sign");
         return JsonResponse('Unknown error', status=500)
 
-    post_invoice(invoice.pk);
+    async_to_sync(post_invoice)(invoice.pk);
+    
+    asyncio.run( telegram_bot.bot.send_message(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!") )
 
+    return HttpResponse(f"OK {invoice.pk}", 200)
 
-    #await bot.api.sendMessage(parseInt(user.name) as number, "Подписка на "+invoice.title+ " оплачена!")
-    return HttpResponse(f"OK {invoice.pk}")
-                    
 
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.
 def payment_success(request:HttpRequest) -> HttpResponse:

@@ -1,7 +1,6 @@
 
-from home.billing import fmt_num
-from home.model import NeuralNetwork, Tariff
-from home.tools import con_log
+from home.tools import fmt_num
+from home.model import NeuralNetwork
 
 def get_tariffs():
 

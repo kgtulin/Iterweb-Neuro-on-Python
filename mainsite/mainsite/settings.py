@@ -55,7 +55,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "home",
+    "home.apps.HomeConfig",
 ]
 
 MIDDLEWARE = [
@@ -142,11 +142,12 @@ USE_TZ = True
 STATIC_URL = '/static/'
 
 # Папка для сборки статических файлов
-STATIC_ROOT = BASE_DIR / 'static_root'
+STATIC_ROOT =   os.path.join(BASE_DIR, 'static')
 
 # Дополнительные директории с статическими файлами
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',  # Пример: глобальная папка static в корне проекта
+      #os.path.join(BASE_DIR, 'static'),  # Пример: глобальная папка static в корне проекта
+      os.path.join(BASE_DIR, "mainsite/static"),
 ]
 
 

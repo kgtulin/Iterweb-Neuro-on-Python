@@ -24,7 +24,7 @@ class Tariff(models.Model):
 
     monthly_cost = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"), help_text="Стоимость одного месяца")
     query_cost = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"), help_text="Стоимость одного запроса")
-    economy = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"), help_text="Рекланя шняжка Экономия")
+    economy = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"), help_text="Экономия")
     
 
     active = models.BooleanField(default=False, help_text="Тариф активен, на него доступна оплата")
@@ -53,6 +53,12 @@ class User(models.Model):
 
     telegram_id = models.IntegerField(unique=True)
 
+    invoices: models.Manager["Invoice"]
+    dialogs: models.Manager["ChatGPTDialog"]
+
+    current_neural_network = models.ForeignKey(NeuralNetwork, on_delete=models.SET_NULL, related_name="networks",  null=True)
+
+
     def __str__(self) -> str :
         return (self.login or "") + "("+(self.name or "")+")"
 
@@ -63,7 +69,7 @@ class Subscription(models.Model):
     """Активная подписка пользователя"""
 
     title = models.CharField(max_length=255, default="")
-    paid_till = models.DateTimeField(auto_now=False, auto_now_add=True)
+    paid_till = models.DateTimeField(auto_now=False, auto_now_add=False)
     query_count = models.IntegerField(default=0)
 
     neural_network = models.OneToOneField(

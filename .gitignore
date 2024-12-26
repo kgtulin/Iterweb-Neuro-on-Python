@@ -17,3 +17,5 @@ __pycache__/
 
 # Статические файлы (если они генерируются)
 staticfiles/
+
+mainsite/static/admin/
