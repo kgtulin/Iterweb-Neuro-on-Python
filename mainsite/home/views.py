@@ -1,44 +1,44 @@
+import asyncio
+import hashlib
 import hmac
-from http.client import HTTPResponse
 import json
 import os
+import urllib.parse
+from http.client import HTTPResponse
 from typing import List
 
+import markdown
+from asgiref.sync import async_to_sync, sync_to_async
 from django.http import HttpRequest, HttpResponse, JsonResponse
-
-from home.billing import check_subscription, check_user_from_id, create_invoice, create_user_from_id, get_invoice, get_subscription_period, get_user_from_id, post_invoice
-
-from home.model import ChatGPTDialog, ChatGPTDialogMessage, Invoice, NeuralNetwork, Tariff, User
-
-import hashlib
-import urllib.parse
-
 from django.shortcuts import redirect, render
-
-from home.tariff import get_tariffs
-from home.tools import con_log
 from home import telegram_bot
+from home.billing import (check_subscription, check_user_from_id,
+                          create_invoice, create_user_from_id, get_invoice,
+                          get_subscription_period, get_user_from_id,
+                          post_invoice)
+from home.model import (ChatGPTDialogMessage, Invoice, NeuralNetwork, Tariff,
+                        User)
+from home.tariff import get_tariffs
+from home.telegram_bot import telegram_bot
+from home.tools import conlog
+from markdown.extensions.codehilite import CodeHiliteExtension
+from markdown.postprocessors import Postprocessor
+from markdown.treeprocessors import Treeprocessor
+
 from mainsite.settings import SERVER_DATA
 
-import markdown
-from markdown.extensions.codehilite import CodeHiliteExtension
-from markdown.treeprocessors import Treeprocessor
-from markdown.postprocessors import Postprocessor
 
-import asyncio
-from asgiref.sync import sync_to_async, async_to_sync
+async def get_active_subscriptions(user: User) -> List[str]:
 
-from home.telegram_bot import telegram_bot
-
-
-def get_active_subscriptions(user:User) -> List[str]:
     result = []
-    for neural_network in NeuralNetwork.objects.all():
-        if(async_to_sync(check_subscription)(user, neural_network)):
-            result.append( get_subscription_period(user, neural_network) )
+
+    networks = await sync_to_async(lambda: [network for network in NeuralNetwork.objects.all()])()
+
+    for neural_network in networks:
+        if await check_subscription(user, neural_network):
+            result.append( await get_subscription_period(user, neural_network) )
 
     return result
-
 
 
 def check_sign(sum: str, invoice_id: int, password: str, sign: str) -> bool:
@@ -48,10 +48,9 @@ def check_sign(sum: str, invoice_id: int, password: str, sign: str) -> bool:
     return sign.upper() == hash_hex
 
 
-
 def home(request):
 
-    user:User|None = None
+    user: User | None = None
 
     if request.session.get("user") is not None:
         if async_to_sync(check_user_from_id)(request.session.get("user")["telegram_id"]):
@@ -63,7 +62,7 @@ def home(request):
         if "user" in request.session:
             del request.session["user"]
     else:
-        subscriptions = get_active_subscriptions(user)
+        subscriptions = async_to_sync( lambda: get_active_subscriptions(user) )()
         
         request.session["user"] = {   
             "id": user.pk,
@@ -143,7 +142,7 @@ def payment_from_site(request:HttpRequest):
     
     tariff = Tariff.objects.get(id=request.GET.get("tariff_id", None))
         
-    invoice = create_invoice(user, tariff)
+    invoice = async_to_sync(create_invoice)(user, tariff)
       
     return redirect("/payment_confirm?invoice_id=" + str(invoice.pk))
 
@@ -211,15 +210,15 @@ def payment_result(request:HttpRequest) -> HttpResponse:
     
 
     if invoice.sum != int(request.GET.get("OutSum") or 0):
-        con_log("Error sign");
+        conlog("Error sign");
         return JsonResponse('Unknown error', status=500)
 
 
     if not check_sign((request.GET.get("OutSum") or ""), invoice.pk, (os.getenv("ROBOKASSA_PASSWORD2") or ""), (request.GET.get("SignatureValue") or "")):
-        con_log("Error sign");
+        conlog("Error sign");
         return JsonResponse('Unknown error', status=500)
 
-    async_to_sync(post_invoice)(invoice.pk);
+    async_to_sync(post_invoice)(invoice.pk)
     
     asyncio.run( telegram_bot.bot.send_message(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!") )
 
@@ -227,10 +226,8 @@ def payment_result(request:HttpRequest) -> HttpResponse:
 
 
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.
-def payment_success(request:HttpRequest) -> HttpResponse:
-    invoice = get_invoice(int(request.GET.get("InvId") or ""))
-
-
+async def payment_success(request:HttpRequest) -> HttpResponse:
+    invoice = await get_invoice(int(request.GET.get("InvId") or ""))
     return render(request, "home/payment_success.html", {
 
         "server_data": {**SERVER_DATA},
@@ -241,7 +238,7 @@ def payment_success(request:HttpRequest) -> HttpResponse:
 
 
 
-#Адрес страницы на которую будет перенаправлен покупатель в случае ошибки оплаты
+# Адрес страницы на которую будет перенаправлен покупатель в случае ошибки оплаты
 def payment_fail(request:HttpRequest) -> HttpResponse:
     return render(request, "home/paument_fail.html", {
 

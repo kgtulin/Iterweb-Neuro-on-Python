@@ -1,7 +1,7 @@
 
 import pprint
 
-def con_log(*data):
+def conlog(*data):
     pprint.pprint(data)
 
 

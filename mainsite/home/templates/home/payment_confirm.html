@@ -8,14 +8,9 @@
         <div class="block_header">Подтверждение оплаты</div>
 
         <div class="block_body">
-            <p{{user.name}} ({{user.login}})</p>
+            <p>{{user.name}} ({{user.login}})</p>
 
             <p>Оплата подписки <b>{{description_text}}</b>.</p>
-
-            <p>
-                https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin={{robokassa_login}}&OutSum={{sum}}&InvId={{invoice}}&Description={{description}}&SignatureValue={{hash}}&IsTest=1
-            </p>
-
             <button onclick="window.open('https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin={{robokassa_login}}&OutSum={{sum}}&InvId={{invoice}}&SignatureValue={{hash}}&IsTest=1', '_self')">
                 Перейти к оплате
             </button>
