@@ -66,9 +66,6 @@ def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscripti
     return subscription
 
 
-
-
-
 @sync_to_async
 def post_invoice(inv_id:int|None) -> None:
 
