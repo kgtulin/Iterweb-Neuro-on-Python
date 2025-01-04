@@ -10,14 +10,16 @@ from django.views.decorators.csrf import csrf_exempt
 from home.billing import (check_user_from_id, create_invoice,
                           create_user_from_id, get_subscriptions_periods,
                           get_user_from_id, make_tariff_title)
-from home.model import NeuralNetwork, User
+from home.model import NeuralNetwork, Tariff, User
 from home.tools import conlog, fmt_num
 from telegram import (InlineKeyboardButton, InlineKeyboardMarkup, Message,
                       Update)
 from telegram.ext import (Application, ApplicationBuilder,
-                          CallbackQueryHandler, CommandHandler, ContextTypes)
+                          CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters)
 
-telegram_bot = None
+from home.chat_gpt import makeChatGPTBot, chat_gpt_reply_message
+
+telegram_bot: Application
 
 def escape_markdown(text: str)->str:
     # Экранирование специальных символов в Markdown V2
@@ -153,7 +155,7 @@ async def make_tariffs_handlers(bot: Application):
 
             conlog("Tariff Handler: "+hander_data)
 
-            def create_handler(network, tariff):
+            def create_handler(network:NeuralNetwork, tariff:Tariff):
                 async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
                     query = update.callback_query
                     if query:
@@ -276,6 +278,9 @@ async def default_hander(update: Update, context: ContextTypes.DEFAULT_TYPE):
         conlog("****", query.data, "****")
         
 
+async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
+
+    await chat_gpt_reply_message(update, context)
 
 
 async def init_telegram_bot():
@@ -288,15 +293,15 @@ async def init_telegram_bot():
 
     # Добавление обработчиков
     telegram_bot.add_handler(CommandHandler("start", start))
-    #telegram_bot.add_handler(CallbackQueryHandler(default_hander))
-
     telegram_bot.add_handler(CallbackQueryHandler(on_select_network, pattern="^select_network$"))
     telegram_bot.add_handler(CallbackQueryHandler(on_subscription, pattern="^subscription$"))
     telegram_bot.add_handler(CallbackQueryHandler(on_contacts, pattern="^contacts$"))
+    telegram_bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, message_handler))
 
     await make_select_neural_networks_handlers(telegram_bot)
     await make_payment_neural_networks_handlers(telegram_bot)
     await make_tariffs_handlers(telegram_bot)
+    await makeChatGPTBot(telegram_bot)
 
 
 
@@ -318,7 +323,7 @@ async def telegram_webhook(request: HttpRequest):
         try:
             data = json.loads(request.body.decode('utf-8'))
 
-            if telegram_bot != None:
+            if telegram_bot is not None:
 
                 update = Update.de_json(data, telegram_bot.bot)
 

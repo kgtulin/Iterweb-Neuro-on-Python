@@ -1,14 +1,11 @@
 from datetime import datetime
-from typing import cast
+from typing import Optional, cast
 
-from home.model import Subscription, User, Invoice, Tariff, NeuralNetwork
-
+from asgiref.sync import async_to_sync, sync_to_async
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
+from home.model import Invoice, NeuralNetwork, Subscription, Tariff, User
 from home.tools import fmt_num
-
-from typing import Optional
-from asgiref.sync import sync_to_async, async_to_sync
 
 
 @sync_to_async
@@ -67,6 +64,9 @@ def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscripti
     subscription.save()
 
     return subscription
+
+
+
 
 
 @sync_to_async

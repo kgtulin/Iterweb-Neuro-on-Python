@@ -19,7 +19,7 @@ from home.billing import (check_subscription, check_user_from_id,
 from home.model import (ChatGPTDialogMessage, Invoice, NeuralNetwork, Tariff,
                         User)
 from home.tariff import get_tariffs
-from home.telegram_bot import telegram_bot
+
 from home.tools import conlog
 from markdown.extensions.codehilite import CodeHiliteExtension
 from markdown.postprocessors import Postprocessor
@@ -83,6 +83,7 @@ def home(request):
 
 
 def auth(request):
+
     return render(request, 'home/auth.html', {"server_data": {**SERVER_DATA}})
 
 
@@ -205,6 +206,8 @@ def payment_confirm(request:HttpRequest):
 #ResultURL предназначен для получения Вашей системой оповещения об успешном платеже в автоматическом режиме
 def payment_result(request:HttpRequest) -> HttpResponse:
 
+    from home.telegram_bot import telegram_bot
+    
     invoice:Invoice = Invoice.objects.get(pk=request.GET.get("InvId"))
     user = invoice.user
     
@@ -220,9 +223,9 @@ def payment_result(request:HttpRequest) -> HttpResponse:
 
     async_to_sync(post_invoice)(invoice.pk)
     
-    asyncio.run( telegram_bot.bot.send_message(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!") )
+    async_to_sync(telegram_bot.bot.send_message)(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!")
 
-    return HttpResponse(f"OK {invoice.pk}", 200)
+    return HttpResponse(f"OK{invoice.pk}", 200)
 
 
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.

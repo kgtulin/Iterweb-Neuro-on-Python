@@ -40,7 +40,7 @@ SECRET_KEY = 'django-insecure-9^o+^@^%(gcd4hw72dmk79u1v^$j&o98h*vjs+b%u#e)yh$f9o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "46d5-192-121-87-182.ngrok-free.app", "46d5-192-121-87-182.ngrok-free.app:8000", "46d5-192-121-87-182.ngrok-free.app:80"]
+ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "84de-86-106-119-24.ngrok-free.app", "localhost"]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://46d5-192-121-87-182.ngrok-free.app",
@@ -147,7 +147,7 @@ STATIC_ROOT =   os.path.join(BASE_DIR, 'static')
 # Дополнительные директории с статическими файлами
 STATICFILES_DIRS = [
       #os.path.join(BASE_DIR, 'static'),  # Пример: глобальная папка static в корне проекта
-      os.path.join(BASE_DIR, "mainsite/static"),
+      #os.path.join(BASE_DIR, "mainsite/static"),
 ]
 
 

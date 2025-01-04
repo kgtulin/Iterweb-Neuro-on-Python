@@ -27,9 +27,9 @@ def get_tariffs():
                 "title": tariff.title,
                 "day_count": tariff.day_count,
                 "mont_count": tariff.month_count,
-                "monthly_cost": fmt_num(tariff.monthly_cost),
-                "cost": fmt_num(tariff.cost),
-                "economy": fmt_num(tariff.economy),
+                "monthly_cost": fmt_num(float(tariff.monthly_cost)),
+                "cost": fmt_num(float(tariff.cost)),
+                "economy": fmt_num(float(tariff.economy)),
                 "active": tariff.active
             })
     return result  

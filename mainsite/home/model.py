@@ -1,6 +1,10 @@
+from __future__ import annotations
 from django.db import models
 from decimal import Decimal
 
+from tomlkit import date
+
+from django.utils.timezone import now
 
 class Tariff(models.Model):
     """
@@ -10,6 +14,9 @@ class Tariff(models.Model):
     Содержит информацию о тарифах, включая их название, описание, стоимость,
     количество дней, месяцев, запросов, а также информацию о скидках и активности.
     """
+
+    class Meta:
+        ordering = ['pk']
 
     name = models.CharField(max_length=255, default="", help_text="Внутренне имя тарифа")
 
@@ -36,6 +43,9 @@ class Tariff(models.Model):
 
 
 class NeuralNetwork(models.Model):
+    class Meta:
+        ordering = ['pk']
+
     name = models.CharField(max_length=255, default="")
     title = models.CharField(max_length=255, default="")
     active = models.BooleanField(default=False)
@@ -48,6 +58,9 @@ class NeuralNetwork(models.Model):
 
 
 class User(models.Model):
+    class Meta:
+        ordering = ['pk']
+
     login = models.CharField(max_length=255, unique=True)
     name = models.CharField(max_length=255, null=True, blank=True)
 
@@ -58,7 +71,6 @@ class User(models.Model):
 
     current_neural_network = models.ForeignKey(NeuralNetwork, on_delete=models.SET_NULL, related_name="networks",  null=True)
 
-
     def __str__(self) -> str :
         return (self.login or "") + "("+(self.name or "")+")"
 
@@ -67,6 +79,10 @@ class User(models.Model):
 
 class Subscription(models.Model):
     """Активная подписка пользователя"""
+
+    class Meta:
+        ordering = ['pk']
+
 
     title = models.CharField(max_length=255, default="")
     paid_till = models.DateTimeField(auto_now=False, auto_now_add=False)
@@ -89,6 +105,9 @@ class Subscription(models.Model):
 
 
 class Invoice(models.Model):
+
+    class Meta:
+        ordering = ['pk']
 
     title = models.CharField(max_length=255, default="")
     sum = models.DecimalField(max_digits=10, decimal_places=2, default=Decimal("0.00"))
@@ -114,12 +133,21 @@ class Invoice(models.Model):
 
 
 class ChatGPTDialogMessage(models.Model):
+    class Meta:
+        ordering = ['pk']
+
     question = models.TextField(default="")
     answer = models.TextField(default="")
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
     dialog = models.ForeignKey("ChatGPTDialog", on_delete=models.CASCADE, related_name="messages")
 
 
 class ChatGPTDialog(models.Model):
-    title = models.CharField(max_length=255, default="")
-    user = models.ForeignKey("User", on_delete=models.CASCADE, related_name="dialogs")
+    class Meta:
+        ordering = ['pk']
 
+    title = models.CharField(max_length=255, default="")
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="dialogs")
+    messages: models.Manager["ChatGPTDialogMessage"]

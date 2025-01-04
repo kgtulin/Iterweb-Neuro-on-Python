@@ -12,6 +12,3 @@ class HomeConfig(AppConfig):
         load_dotenv()
 
         asyncio.create_task(init_telegram_bot())
-
-        #loop = asyncio.get_event_loop()
-        #loop.create_task(init_telegram_bot())
