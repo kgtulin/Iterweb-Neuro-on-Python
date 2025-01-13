@@ -10,22 +10,28 @@ from home.tools import fmt_num
 
 @sync_to_async
 def make_tariff_title(neural:NeuralNetwork, tariff:Tariff) -> str:
+    assert neural is not None
+    assert tariff is not None
+
     return neural.title + " - " + tariff.title + " - " + f"{float(tariff.cost):0,.2f}".replace(',', ' ') + " руб."
 
 @sync_to_async
 def make_tariff_detail(neural:str, tariff:str, cost:float, economy:float):
+    assert neural is not None
+    assert tariff is not None
+
     return neural + " " + tariff + " " + fmt_num(cost) + " руб." + " Экономия "+ fmt_num(economy) + " руб."
 
 @sync_to_async
-def check_user_from_id(user_id:int|None) -> bool:
+def check_user_from_id(user_id:int) -> bool:
     return User.objects.filter(telegram_id=user_id).exists()
 
 @sync_to_async
-def get_user_from_id(user_id: int|None) -> User:
+def get_user_from_id(user_id: int) -> User:
     return User.objects.get(telegram_id=user_id)
 
 @sync_to_async
-def  create_user_from_id(user_id:int|None, login:str, name:str) -> User:
+def  create_user_from_id(user_id:int, login:str, name:str) -> User:
 
     if async_to_sync(check_user_from_id)(user_id):
         raise ValueError("User already exists")
@@ -36,9 +42,12 @@ def  create_user_from_id(user_id:int|None, login:str, name:str) -> User:
 @sync_to_async
 def create_invoice(user:User, tariff:Tariff) -> Invoice:
 
+    assert user is not None
+    assert tariff is not None
+
     invoice = Invoice()
     
-    invoice.title=async_to_sync(make_tariff_title)(tariff.neural_network, tariff)
+    invoice.title=async_to_sync(make_tariff_title)(tariff.neural_network, tariff) + " для " + str(user.login) + " (" + str(user.name) + ")"
 
     invoice.sum=tariff.cost
     invoice.day_count=tariff.day_count
@@ -55,6 +64,9 @@ def create_invoice(user:User, tariff:Tariff) -> Invoice:
 @sync_to_async
 def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscription:
 
+    assert user is not None
+    assert neural_network is not None
+
     subscriptions = user.subscriptions.all() # type: ignore
     for subscription in subscriptions:
         if subscription.neural_network == neural_network:
@@ -67,14 +79,19 @@ def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscripti
 
 
 @sync_to_async
-def post_invoice(inv_id:int|None) -> None:
+def post_invoice(inv_id:int) -> None:
 
     invoice = Invoice.objects.get(pk=inv_id)
+    assert invoice is not None
+
     user = invoice.user
+    assert user is not None
+
+    assert invoice.neural_network is not None
 
     if invoice.paid: return
 
-    subscription = async_to_sync(get_user_subscription)(user, cast(NeuralNetwork, invoice.neural_network))
+    subscription = async_to_sync(get_user_subscription)(user, invoice.neural_network)
 
     date = datetime.now()
 
@@ -85,6 +102,8 @@ def post_invoice(inv_id:int|None) -> None:
         date = date + relativedelta(days=+invoice.day_count)
     elif invoice.month_count != 0:
         date = date + relativedelta(months=+invoice.month_count)
+
+    invoice.title=invoice.title + " (" + datetime.now().strftime("%d.%m.%Y") + " г.)"
 
     subscription.paid_till = date
     subscription.query_count = subscription.query_count + invoice.query_count
@@ -101,7 +120,7 @@ def post_invoice(inv_id:int|None) -> None:
 
 
 @sync_to_async
-def get_invoice(inv_id:int|None) -> Invoice:
+def get_invoice(inv_id:int) -> Invoice:
     return Invoice.objects.get(pk=inv_id)
 
 @sync_to_async
@@ -157,8 +176,9 @@ def check_subscription(user:User, neural_network: NeuralNetwork) -> bool:
     current_date=datetime.now().replace(tzinfo=None)
 
     if neural_network is None: return False
-
     if neural_network.free and neural_network.active: return True
+    if neural_network.active==False: return False
+
 
     subscription = async_to_sync(get_user_subscription)(user, neural_network)
 

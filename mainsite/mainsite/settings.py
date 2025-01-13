@@ -66,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    "home.ngrok_middleware.NgrokHeaderMiddleware",
 ]
 
 ROOT_URLCONF = 'mainsite.urls'
@@ -131,7 +132,8 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_TZ = True
+#@TODO Включить при необходимости
+USE_TZ = False
 
 
 # Static files (CSS, JavaScript, Images)

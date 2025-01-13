@@ -7,12 +7,12 @@ import re
 from asgiref.sync import async_to_sync, sync_to_async
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
-from home.billing import (check_user_from_id, create_invoice,
+from home.billing import (check_subscription, check_user_from_id, create_invoice,
                           create_user_from_id, get_subscriptions_periods,
                           get_user_from_id, make_tariff_title)
 from home.model import NeuralNetwork, Tariff, User
 from home.tools import conlog, fmt_num
-from telegram import (InlineKeyboardButton, InlineKeyboardMarkup, Message,
+from telegram import (CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message,
                       Update)
 from telegram.ext import (Application, ApplicationBuilder,
                           CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters)
@@ -46,6 +46,7 @@ def get_neural_networks_keyboard(mode):
         if mode=="select":
             keyboards.append([InlineKeyboardButton(network.title, callback_data="select_network_"+str(network.pk))])
             conlog("keyboard: select_network_"+str(network.pk))
+            
         elif not network.free :
             conlog("keyboard: payment_network_"+str(network.pk))
             keyboards.append([InlineKeyboardButton(network.title, callback_data="payment_network_"+str(network.pk))])
@@ -186,7 +187,7 @@ async def make_tariffs_handlers(bot: Application):
 
 async def on_select_network(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-    query = update.callback_query
+    query: CallbackQuery | None = update.callback_query
     if query:
         await query.answer()
         if not update.effective_user: return
@@ -278,9 +279,28 @@ async def default_hander(update: Update, context: ContextTypes.DEFAULT_TYPE):
         conlog("****", query.data, "****")
         
 
+
 async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-    await chat_gpt_reply_message(update, context)
+    if not update: return
+    if not update.effective_user: return
+    if not update.message: return
+
+    user= await get_user_from_id(update.effective_user.id);
+    current_neural_network = await sync_to_async(lambda: user.current_neural_network)()
+
+    if current_neural_network == None: 
+        await context.bot.send_message(user.telegram_id, text="Не выбрана нейросеть. Выберите из списка", reply_markup=await get_neural_networks_keyboard("select"))
+        return
+
+    if not await check_subscription(user, current_neural_network): 
+
+        message="Подписка на нейросеть \"" + current_neural_network.title + "\" закончилась.\n" + "Выберите тариф для возобновления подписки:"
+        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_tariffs_keyboard(current_neural_network))
+        return
+
+    if current_neural_network.name == "chat_gpt": #  or current_neural_network.name == "chat_gpt_mini":
+        await chat_gpt_reply_message(update, context)
 
 
 async def init_telegram_bot():

@@ -1,3 +1,4 @@
+from ast import Raise
 import math
 import os
 from typing import List
@@ -130,6 +131,8 @@ def registry_answer_from_chatgpt(answer:str, userId:int):
 
 async def new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
+    assert update.effective_user is not None
+    
     await create_new_chatgpt_dialog(update.effective_user.id)
 
     query = update.callback_query

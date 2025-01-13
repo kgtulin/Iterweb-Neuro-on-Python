@@ -11,10 +11,10 @@
         <div class="block_body">
 
             <p><b>Запрос:</b></p>
-            <p><%= question %></p>
+            <p>{{question}}</p>
             <ul>
                 <p><b>Ответ:</b></p>
-                <p><%- answer %></p>
+                <p>{{answer|safe}}</p>
             </ul>
 
         </div>
