@@ -40,6 +40,9 @@
                                 <b>У вас нет активных подписок</b>
                             {% endif %}
                         </p>
+                        <p>
+                             Подписка НЕ продлевается автоматически.
+                        </p>
 
                     {% else %}
                             <p>Вы не авторизованы <a href="https://oauth.telegram.org/auth?bot_id={{server_data.telegram_bot_id}}&origin={{server_data.url}}&return_to={{server_data.url}}/auth&request_access=write"><b>войти через Telegram</b></a></p>

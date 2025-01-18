@@ -1,0 +1,224 @@
+ERROR 2025-01-13 21:48:19,271 telegram_bot Exception while handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 334, in message_handler
+    await chat_gpt_reply_message(update, context)
+  File "C:\Projects\InterWebNeuro\mainsite\home\chat_gpt.py", line 227, in chat_gpt_reply_message
+    raise Exception("Test exception")
+Exception: Test exception
+ERROR 2025-01-13 21:48:19,275 telegram_bot Update that caused the error: Update(message=Message(channel_chat_created=False, chat=Chat(first_name='Константин Тулин', id=1809902418, type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 13, 18, 48, 18, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='Константин Тулин', id=1809902418, is_bot=False, language_code='ru', username='kgtulin'), group_chat_created=False, message_id=1521, supergroup_chat_created=False, text='a sdfasdf asdfasdf'), update_id=77364223)
+ERROR 2025-01-13 21:48:42,340 telegram_bot Exception while handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 334, in message_handler
+    await chat_gpt_reply_message(update, context)
+  File "C:\Projects\InterWebNeuro\mainsite\home\chat_gpt.py", line 227, in chat_gpt_reply_message
+    raise Exception("Test exception")
+Exception: Test exception
+ERROR 2025-01-13 21:48:42,342 telegram_bot Update that caused the error: Update(message=Message(channel_chat_created=False, chat=Chat(first_name='Константин Тулин', id=1809902418, type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 13, 18, 48, 42, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='Константин Тулин', id=1809902418, is_bot=False, language_code='ru', username='kgtulin'), group_chat_created=False, message_id=1523, supergroup_chat_created=False, text='a sfasdf asdfasdfasdfasdfsa'), update_id=77364224)
+ERROR 2025-01-14 22:26:48,163 log Internal Server Error: /
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 65, in home
+    subscriptions = async_to_sync( lambda: get_active_subscriptions(user) )()
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 254, in __call__
+    return call_result.result()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 38, in get_active_subscriptions
+    if await check_subscription(user, neural_network):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 183, in check_subscription
+    subscription = async_to_sync(get_user_subscription)(user, neural_network)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 254, in __call__
+    return call_result.result()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 75, in get_user_subscription
+    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=datetime.now(), qyeru_count=0)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\base.py", line 567, in __init__
+    raise TypeError(
+    ...<2 lines>...
+    )
+TypeError: Subscription() got unexpected keyword arguments: 'qyeru_count'
+ERROR 2025-01-14 22:27:16,105 log Internal Server Error: /
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 65, in home
+    subscriptions = async_to_sync( lambda: get_active_subscriptions(user) )()
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 254, in __call__
+    return call_result.result()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 38, in get_active_subscriptions
+    if await check_subscription(user, neural_network):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 183, in check_subscription
+    subscription = async_to_sync(get_user_subscription)(user, neural_network)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 254, in __call__
+    return call_result.result()
+           ~~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Program Files\Python313\Lib\concurrent\futures\_base.py", line 401, in __get_result
+    raise self._exception
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 331, in main_wrap
+    result = await self.awaitable(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 75, in get_user_subscription
+    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=datetime.now(), query_count=0)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\base.py", line 567, in __init__
+    raise TypeError(
+    ...<2 lines>...
+    )
+TypeError: Subscription() got unexpected keyword arguments: 'qyeru_count'
+ERROR 2025-01-14 22:35:45,171 log Internal Server Error: /admin/home/subscription/15/change/
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\contrib\admin\options.py", line 718, in wrapper
+    return self.admin_site.admin_view(view)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\views\decorators\cache.py", line 80, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\contrib\admin\sites.py", line 241, in inner
+    return view(request, *args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\contrib\admin\options.py", line 1964, in change_view
+    return self.changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\decorators.py", line 48, in _wrapper
+    return bound_method(*args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\decorators.py", line 188, in _view_wrapper
+    result = _process_exception(request, e)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\decorators.py", line 186, in _view_wrapper
+    response = view_func(request, *args, **kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\contrib\admin\options.py", line 1820, in changeform_view
+    return self._changeform_view(request, object_id, form_url, extra_context)
+           ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\contrib\admin\options.py", line 1930, in _changeform_view
+    "subtitle": str(obj) if obj else None,
+                ~~~^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\model.py", line 114, in __str__
+    title = "{:>100} {:>50} {:>5} {:>10}".format(neural_network.title, user, query_count, self.paid_till.strftime("%d.%m.%Y %H:%M:%S"))
+TypeError: unsupported format string passed to builtin_function_or_method.__format__

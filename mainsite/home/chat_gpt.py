@@ -214,7 +214,6 @@ def makeChatGPTBot(bot: Application):
 
 
 
-
 async def chat_gpt_reply_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     if update.message is None: return
@@ -223,7 +222,6 @@ async def chat_gpt_reply_message(update: Update, context: ContextTypes.DEFAULT_T
 
     messageText = update.message.text
     fromId = update.effective_user.id
-
 
     #/Сохраняем предыдущее сообщение
     prevMessage = await get_last_chatgpt_message(fromId)

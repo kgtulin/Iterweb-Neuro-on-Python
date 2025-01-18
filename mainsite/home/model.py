@@ -1,4 +1,5 @@
 from __future__ import annotations
+from operator import ne
 from django.db import models
 from decimal import Decimal
 
@@ -100,7 +101,20 @@ class Subscription(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="subscriptions")
 
     def __str__(self):
-        return self.title
+    
+        neural_network = ""
+        if self.neural_network: neural_network = self.neural_network.title
+
+        user=""
+        if self.user is not None and self.user.name is not None: user = self.user.name + " ("+self.user.login+")"
+
+        query_count=0
+        if self.query_count is not None: query_count = self.query_count
+
+        title = neural_network + " - Для " + user + " - Запросов: " + str(query_count) + " - Оплачено до: " + self.paid_till.strftime("%d.%m.%Y %H:%M:%S")
+        
+        return title
+    
 
 
 
@@ -129,7 +143,7 @@ class Invoice(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="invoices")
 
     def __str__(self):
-        return self.title
+        return self.title + " - Оплачено: " +str(self.paid)+ " - Дата платежа: " + self.payment_date.strftime("%d.%m.%Y %H:%M:%S")
 
 
 class ChatGPTDialogMessage(models.Model):

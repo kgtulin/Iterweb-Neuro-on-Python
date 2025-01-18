@@ -1,6 +1,7 @@
 import asyncio
 import datetime
 import json
+import logging
 import os
 import re
 
@@ -18,6 +19,36 @@ from telegram.ext import (Application, ApplicationBuilder,
                           CallbackQueryHandler, CommandHandler, ContextTypes, MessageHandler, filters)
 
 from home.chat_gpt import makeChatGPTBot, chat_gpt_reply_message
+
+
+# Настройка логгера
+logger = logging.getLogger("django")  # Получаем логгер для текущего модуля
+
+
+conlog("_name_2", __name__)
+
+async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """
+    Глобальный обработчик ошибок для логирования.
+    """
+    # Логируем основную ошибку
+    logger.error(
+        msg="Exception while telegram handling an update:",
+        exc_info=context.error
+    )
+
+    # Логируем детали обновления, если они есть
+    if isinstance(update, Update):
+        logger.error(f"Update that caused the error: {update}")
+
+    # Опционально: уведомить пользователя о возникновении ошибки
+    if isinstance(update, Update) and update.effective_chat:
+        await context.bot.send_message(
+            chat_id=update.effective_chat.id,
+            text="Произошла ошибка. Пожалуйста, попробуйте позже."
+        )
+        
+
 
 telegram_bot: Application
 
@@ -317,6 +348,7 @@ async def init_telegram_bot():
     telegram_bot.add_handler(CallbackQueryHandler(on_subscription, pattern="^subscription$"))
     telegram_bot.add_handler(CallbackQueryHandler(on_contacts, pattern="^contacts$"))
     telegram_bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, message_handler))
+    telegram_bot.add_error_handler(error_handler)
 
     await make_select_neural_networks_handlers(telegram_bot)
     await make_payment_neural_networks_handlers(telegram_bot)

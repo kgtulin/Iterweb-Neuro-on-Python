@@ -47,7 +47,7 @@ def create_invoice(user:User, tariff:Tariff) -> Invoice:
 
     invoice = Invoice()
     
-    invoice.title=async_to_sync(make_tariff_title)(tariff.neural_network, tariff) + " для " + str(user.login) + " (" + str(user.name) + ")"
+    invoice.title=async_to_sync(make_tariff_title)(tariff.neural_network, tariff)
 
     invoice.sum=tariff.cost
     invoice.day_count=tariff.day_count
@@ -72,7 +72,7 @@ def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscripti
         if subscription.neural_network == neural_network:
             return subscription
 
-    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=datetime.now())
+    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=datetime.now(), query_count=0)
     subscription.save()
 
     return subscription
@@ -103,7 +103,7 @@ def post_invoice(inv_id:int) -> None:
     elif invoice.month_count != 0:
         date = date + relativedelta(months=+invoice.month_count)
 
-    invoice.title=invoice.title + " (" + datetime.now().strftime("%d.%m.%Y") + " г.)"
+    #invoice.title=invoice.title + " (" + datetime.now().strftime("%d.%m.%Y") + " г.)"
 
     subscription.paid_till = date
     subscription.query_count = subscription.query_count + invoice.query_count
@@ -139,7 +139,7 @@ def get_subscription_period(user: User, neural_network: NeuralNetwork) -> str:
         return "Подписка на " + neural_network.title + " заканчивается " + paid_till_date.strftime("%d.%m.%Y")  + " г."
 
     if query_count>0 :
-        return "У вас еще "+str(query_count)+" запросов к "+neural_network.title
+        return "У вас запросов: "+str(query_count)+" к "+neural_network.title
 
     return "У вас нет активной подписки на " + neural_network.title
 
