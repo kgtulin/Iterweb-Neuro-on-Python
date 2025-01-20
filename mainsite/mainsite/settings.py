@@ -96,14 +96,22 @@ WSGI_APPLICATION = 'mainsite.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+#DATABASES = {
+#    'default': {
+#        'ENGINE': 'django.db.backends.mysql',  # Указываем MySQL как движок
+#        'NAME': os.getenv("DB_NAME"), # Имя базы данных
+#        'USER': os.getenv("DB_USER"), # Пользователь бpython manage.py clearcacheазы данных
+#        'PASSWORD': os.getenv("DB_PASS"), # Пароль пользователя
+#        'HOST': os.getenv("DB_HOST", "LOCALHOST"), # Хост базы данных (обычно localhost)
+#        'PORT': os.getenv("DB_PORT", 3306), # Порт MySQL (по умолчанию 3306)
+#    }
+#}
+
+
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.mysql',  # Указываем MySQL как движок
-        'NAME': os.getenv("DB_NAME"), # Имя базы данных
-        'USER': os.getenv("DB_USER"), # Пользователь бpython manage.py clearcacheазы данных
-        'PASSWORD': os.getenv("DB_PASS"), # Пароль пользователя
-        'HOST': os.getenv("DB_HOST", "LOCALHOST"), # Хост базы данных (обычно localhost)
-        'PORT': os.getenv("DB_PORT", 3306), # Порт MySQL (по умолчанию 3306)
+        'ENGINE': 'django.db.backends.sqlite3',  # Указываем SQLite как движок
+        'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),  # Путь к базе данных, обычно она хранится в корне проекта
     }
 }
 

@@ -86,8 +86,6 @@ def auth(request):
 
     return render(request, 'home/auth.html', {"server_data": {**SERVER_DATA}})
 
-
-
 def o_auth(request: HttpRequest) :
 
     body = json.loads(request.body)
