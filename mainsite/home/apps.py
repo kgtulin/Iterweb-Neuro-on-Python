@@ -1,6 +1,10 @@
 import asyncio
+import sys
 from django.apps import AppConfig
 from dotenv import load_dotenv
+
+def is_running_from_manage_py():
+    return sys.argv and 'manage.py' in sys.argv[0]
 
 class HomeConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
@@ -11,4 +15,5 @@ class HomeConfig(AppConfig):
 
         load_dotenv()
 
-        asyncio.create_task(init_telegram_bot())
+        if is_running_from_manage_py():
+            asyncio.create_task(init_telegram_bot())
