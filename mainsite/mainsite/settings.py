@@ -40,12 +40,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-9^o+^@^%(gcd4hw72dmk79u1v^$j&o98h*vjs+b%u#e)yh$f9o'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG") == "on"
 
-ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "84de-86-106-119-24.ngrok-free.app", "localhost"]
+ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "localhost", "interweb.agency", "www.interweb.agency", "interweb.agency:8000", "www.interweb.agency:8000"]
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://46d5-192-121-87-182.ngrok-free.app",
 ]
 
 # Application definition
