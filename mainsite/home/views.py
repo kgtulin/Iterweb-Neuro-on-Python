@@ -108,8 +108,6 @@ def o_auth(request: HttpRequest) :
 
         last_name = "";
 
-        conlog(data)
-
         if data.get("last_name"):  # Лучше использовать get(), чтобы избежать KeyError
             last_name = " " + data["last_name"]
 

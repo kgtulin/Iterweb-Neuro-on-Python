@@ -8,15 +8,13 @@
     $(document).ready(async function() {
         console.log(await sendLoginData());
         $("#header").text("Авторизовано");
-        //window.open("/", "_self");
+        window.open("/", "_self");
     });
 
 
     async function sendLoginData(){
 
         const url=baseUrl+"/oauth";
-
-        console.log(url);
 
         // Получаем данные после символа #
         const hashData = window.location.hash.substring(1); // Убираем символ #
