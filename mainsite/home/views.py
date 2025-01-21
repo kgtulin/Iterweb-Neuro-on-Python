@@ -106,7 +106,7 @@ def o_auth(request: HttpRequest) :
 
         user:User
 
-        last_name="";
+        last_name = "";
 
         if data["last_name"] is not None:
             last_name = " " + data["last_name"]
@@ -114,7 +114,7 @@ def o_auth(request: HttpRequest) :
         if async_to_sync(check_user_from_id)(data["id"]):
             user = async_to_sync(get_user_from_id)(data["id"])
         else:
-            user = async_to_sync(create_user_from_id)(data["id"], data["username"], data["first_name"]+last_name);
+            user = async_to_sync(create_user_from_id)(data["id"], data["username"], data["first_name"] + last_name)
 
         request.session["user"] = {"id":user.pk, "telegram_id": int(data["id"]), "name": user.name, "login": data["username"]}
 
