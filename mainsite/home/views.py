@@ -108,7 +108,9 @@ def o_auth(request: HttpRequest) :
 
         last_name = "";
 
-        if data["last_name"] is not None:
+        conlog(data)
+
+        if data.get("last_name"):  # Лучше использовать get(), чтобы избежать KeyError
             last_name = " " + data["last_name"]
 
         if async_to_sync(check_user_from_id)(data["id"]):
