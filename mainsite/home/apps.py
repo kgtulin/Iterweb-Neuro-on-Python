@@ -15,5 +15,5 @@ class HomeConfig(AppConfig):
 
         load_dotenv()
 
-        if is_running_from_manage_py():
+        if not is_running_from_manage_py():
             asyncio.create_task(init_telegram_bot())
