@@ -330,7 +330,9 @@ async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.effective_user: return
     if not update.message: return
 
-    if check_user_from_id(update.effective_user.id):
+    user: User
+
+    if await check_user_from_id(update.effective_user.id):
         user= await get_user_from_id(update.effective_user.id)
     else:
         user=await create_telegram_user(update)
