@@ -348,7 +348,7 @@ async def init_telegram_bot():
     telegram_bot.add_handler(CallbackQueryHandler(on_subscription, pattern="^subscription$"))
     telegram_bot.add_handler(CallbackQueryHandler(on_contacts, pattern="^contacts$"))
     telegram_bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, message_handler))
-    #telegram_bot.add_error_handler(error_handler)
+    telegram_bot.add_error_handler(error_handler)
 
     await make_select_neural_networks_handlers(telegram_bot)
     await make_payment_neural_networks_handlers(telegram_bot)
