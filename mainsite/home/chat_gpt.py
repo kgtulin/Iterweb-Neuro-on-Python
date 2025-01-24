@@ -128,7 +128,7 @@ def split_text(text, limit=4096):
 
 
 @sync_to_async
-def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE) -> str:
+def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     assert update.effective_user is not None
     user= async_to_sync(get_user_from_id)(update.effective_user.id)

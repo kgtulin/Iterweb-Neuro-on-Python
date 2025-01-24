@@ -23,3 +23,5 @@ mainsite/static/admin/
 migrations/
 
 .sqlite3
+
+db.sqlite3
