@@ -4,10 +4,11 @@ import os
 from typing import List
 
 from httpx import get
+from openai import OpenAI
 from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
 
 from home.billing import check_user_from_id, create_user_from_id, get_user_from_id
-from home.model import ChatGPTDialog, ChatGPTDialogMessage, User
+from home.model import ChatGPTDialog, ChatGPTDialogMessage, NeuralNetwork, User
 from asgiref.sync import async_to_sync, sync_to_async
 
 from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler, CommandHandler, ContextTypes)
@@ -16,10 +17,6 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 from collections import namedtuple
 
 from home.tools import conlog
-
-# Создание именованного кортежа ChatGPTMessage
-ChatGPTMessage = namedtuple('ChatGPTMessage', ['role', 'content'])
-
 
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
@@ -44,6 +41,7 @@ def get_last_chatgpt_message(userId:int):
     dialog= async_to_sync(get_last_chatgpt_dialog)(userId)
     
     return dialog.messages.last()
+
 
 @sync_to_async
 def create_question_to_chatgpt(userId:int, question:str):
@@ -95,22 +93,79 @@ def move_last_message_to_new_chatgpt_dialog(userId:int):
 # Пример использования
 #message = ChatGPTMessage(role="user", content="Hello, how are you?")
 @sync_to_async
-def prepare_query_to_chatgpt(userId:int) -> list[ChatGPTMessage]:
+def prepare_query_to_chatgpt(userId:int): # -> list[ChatGPTMessage]:
 
     dialog = async_to_sync(get_last_chatgpt_dialog)(userId)
 
     #//Формируем массив сообщений на основе истории из диалога
-    result:list[ChatGPTMessage] = []
+    result = []
 
     for item in dialog.messages.all():
 
-        result.append(ChatGPTMessage(role="user", content=item.question))
+        result.append({"role":"user", "content": item.question})
         
         answer = item.answer
         if len(answer) :
-            result.append(ChatGPTMessage(role="assistant", content=answer))
+            result.append({"role":"assistant", "content": answer})
 
     return result
+
+
+def split_text(text, limit=4096):
+    """Разбивает текст на части по лимиту символов, стараясь не разрывать разметку Markdown."""
+    parts = []
+    while len(text) > limit:
+        # Ищем последнее место для разреза, чтобы не сломать разметку
+        cut_index = text.rfind('\n', 0, limit)
+        if cut_index == -1:
+            cut_index = text.rfind(' ', 0, limit)
+        if cut_index == -1:
+            cut_index = limit
+        parts.append(text[:cut_index])
+        text = text[cut_index:].strip()
+    parts.append(text)
+    return parts
+
+
+@sync_to_async
+def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE) -> str:
+
+    assert update.effective_user is not None
+    user= async_to_sync(get_user_from_id)(update.effective_user.id)
+    assert user.current_neural_network is not None
+
+    telegram_msg = async_to_sync(context.bot.send_message)(user.telegram_id, text="Обработка сообщения, пожалуйста, подождите...")
+
+    client = OpenAI(api_key=os.getenv("OPEN_AI_KEY"))
+    try:
+        stream = client.chat.completions.create(model = user.current_neural_network.name, messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id), stream=True)
+    except Exception as e:
+        async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
+        raise e
+
+    full_text = ""
+
+    for chunk in stream:
+        if chunk.choices[0].delta.content is not None:
+            full_text+=chunk.choices[0].delta.content
+    
+    async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
+
+
+    parts = split_text(full_text, 4096)
+
+    try:
+        for part in parts:
+            #async_to_sync(telegram_msg.edit_text)(full_text)
+            async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
+
+    except Exception as e:
+        async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
+        async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
+        raise e
+
+
+    async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
 
 
 #Регистрирует сообщение от OpenAI в диалоге
@@ -129,86 +184,47 @@ def registry_answer_from_chatgpt(answer:str, userId:int):
     message.save()
 
 
-async def new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
-
-    assert update.effective_user is not None
-    
-    await create_new_chatgpt_dialog(update.effective_user.id)
-
-    query = update.callback_query
-    if query is None: return
-    
-    await query.answer()
-
-    if not update.effective_user: return
-    
-    user:User
-
-    id = update.effective_user.id
-
-    if await check_user_from_id(id):
-        user=await get_user_from_id(id)
-    else:
-        user=await create_user_from_id(id, str(update.effective_user.username), update.effective_user.first_name)
-
-    await context.bot.send_message(user.telegram_id, text="Начат новый диалог с ChatGPT")
-
-
-async def continue_with_new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
+@sync_to_async
+def continue_with_new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     query = update.callback_query
     if query is None: return
     if not update.effective_user: return
 
-    await query.answer()
+    async_to_sync(query.answer)()
   
-    user= await get_user_from_id(update.effective_user.id)
+    user= async_to_sync(get_user_from_id)(update.effective_user.id)
+
+    assert user.current_neural_network is not None
 
     #Переносим текущее сообщение в новый диалог
-    await move_last_message_to_new_chatgpt_dialog(user.telegram_id)
-    message= await get_last_chatgpt_message(user.telegram_id)
-    if not message: return
+    async_to_sync(move_last_message_to_new_chatgpt_dialog)(user.telegram_id)
 
-    await context.bot.send_message(user.telegram_id, text=f"Сообщение {message.question} получено в новый диалог")
+    message= async_to_sync(get_last_chatgpt_message)(user.telegram_id)
+    assert message is not None
 
-    #Отсылаем запрос на АПИ
-    conlog(await prepare_query_to_chatgpt(user.telegram_id))
+    async_to_sync(send_message_to_chatgpt)(message, update, context)
 
-    #Регистрируем ответ от АПИ
-    await registry_answer_from_chatgpt("Сообщение от нового диалога получено", user.telegram_id)
-
-    await context.bot.send_message(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
-
-
-async def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
+@sync_to_async
+def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
     query = update.callback_query
     if query is None: return
     if not update.effective_user: return
 
-    await query.answer()
+    async_to_sync(query.answer)()
   
-    user= await get_user_from_id(update.effective_user.id)
+    user= async_to_sync(get_user_from_id)(update.effective_user.id)
+    assert user.current_neural_network is not None
 
-    message= await get_last_chatgpt_message(user.telegram_id)
-    if not message: return
+    message= async_to_sync(get_last_chatgpt_message)(user.telegram_id)
+    assert message is not None
 
-    await context.bot.send_message(user.telegram_id, text=f"Сообщение {message.question} получено в продолженный диалог")
-
-    #Отсылаем запрос на АПИ
-    conlog(await prepare_query_to_chatgpt(user.telegram_id))
-
-    #Регистрируем ответ от АПИ
-    await registry_answer_from_chatgpt("Сообщение от продолженного диалога получено", user.telegram_id)
-
-    await context.bot.send_message(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv("APP_URL")}/chatgpt_message?id={message.pk}")
-
+    async_to_sync(send_message_to_chatgpt)(message, update, context)
 
 
 @sync_to_async
 def makeChatGPTBot(bot: Application):
-
-    bot.add_handler(CallbackQueryHandler(new_chatgpt_dialog, pattern="new_chatgpt_dialog"))
     bot.add_handler(CallbackQueryHandler(continue_with_new_chatgpt_dialog, pattern="continue_with_new_chatgpt_dialog"))
     bot.add_handler(CallbackQueryHandler(continue_with_exists_chatgpt_dialog, pattern="continue_with_exists_chatgpt_dialog"))    
 
@@ -238,7 +254,7 @@ async def chat_gpt_reply_message(update: Update, context: ContextTypes.DEFAULT_T
         #Преобразуем екунды в минуты
         differenceInMinutes =  math.floor(differenceInSec  / 60)
 
-        if differenceInMinutes >= 0:
+        if differenceInMinutes >= 5:
             
             keyboard = [[
                 InlineKeyboardButton("Начать новый диалог", callback_data="continue_with_new_chatgpt_dialog"),
@@ -249,13 +265,4 @@ async def chat_gpt_reply_message(update: Update, context: ContextTypes.DEFAULT_T
             return
 
 
-    await context.bot.send_message(fromId, text=f"Сообщение {message.question} получено")
-
-
-    #Отсылаем запрос на АПИ
-    conlog(await prepare_query_to_chatgpt(fromId));
-
-    #Регистрируем ответ от АПИ
-    await registry_answer_from_chatgpt("Сообщение " + messageText + " получено", fromId);
-
-    await context.bot.send_message(fromId, text=f"Посмотреть ответ можно по адресу: {os.getenv("APP_URL")}/chatgpt_message?id={message.pk}")
+    await send_message_to_chatgpt(message, update, context)

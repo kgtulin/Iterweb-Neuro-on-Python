@@ -25,6 +25,7 @@ from markdown.extensions.codehilite import CodeHiliteExtension
 from markdown.postprocessors import Postprocessor
 from markdown.treeprocessors import Treeprocessor
 
+from home.render_markdown_message import render_markdown
 from mainsite.settings import SERVER_DATA
 
 
@@ -266,7 +267,7 @@ def chatgpt_message(request:HttpRequest) -> HttpResponse:
     return render(request, 'home/chatgpt_message.html', {
         "server_data": {**SERVER_DATA},
         "question": message.question,
-        "answer": markdown.markdown(message.answer, extensions=[CodeHiliteExtension()])
+        "answer": render_markdown(message.answer)
     }) 
 
 

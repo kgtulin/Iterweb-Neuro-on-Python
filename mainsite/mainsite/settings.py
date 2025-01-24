@@ -42,7 +42,7 @@ SECRET_KEY = 'django-insecure-9^o+^@^%(gcd4hw72dmk79u1v^$j&o98h*vjs+b%u#e)yh$f9o
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = os.getenv("DEBUG") == "on"
 
-ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "localhost", "interweb.agency", "www.interweb.agency", "interweb.agency:8000", "www.interweb.agency:8000"]
+ALLOWED_HOSTS = ["127.0.0.1", "127.0.0.1:8000", "localhost", "interweb.agency", "www.interweb.agency", "interweb.agency:8000", "www.interweb.agency:8000", "058a-95-156-204-150.ngrok-free.app"]
 
 CSRF_TRUSTED_ORIGINS = [
 ]

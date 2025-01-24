@@ -330,8 +330,8 @@ async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_tariffs_keyboard(current_neural_network))
         return
 
-    if current_neural_network.name == "chat_gpt": #  or current_neural_network.name == "chat_gpt_mini":
-        await chat_gpt_reply_message(update, context)
+    #if current_neural_network.name == "gpt-4": #  or current_neural_network.name == "chat_gpt_mini":
+    await chat_gpt_reply_message(update, context)
 
 
 async def init_telegram_bot():
@@ -348,7 +348,7 @@ async def init_telegram_bot():
     telegram_bot.add_handler(CallbackQueryHandler(on_subscription, pattern="^subscription$"))
     telegram_bot.add_handler(CallbackQueryHandler(on_contacts, pattern="^contacts$"))
     telegram_bot.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, message_handler))
-    telegram_bot.add_error_handler(error_handler)
+    #telegram_bot.add_error_handler(error_handler)
 
     await make_select_neural_networks_handlers(telegram_bot)
     await make_payment_neural_networks_handlers(telegram_bot)

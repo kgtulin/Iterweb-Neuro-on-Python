@@ -1,0 +1,417 @@
+ERROR 2025-01-22 21:26:22,654 exception Invalid HTTP_HOST header: '058a-95-156-204-150.ngrok-free.app'. You may need to add '058a-95-156-204-150.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '058a-95-156-204-150.ngrok-free.app'. You may need to add '058a-95-156-204-150.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-01-22 21:26:23,434 exception Invalid HTTP_HOST header: '058a-95-156-204-150.ngrok-free.app'. You may need to add '058a-95-156-204-150.ngrok-free.app' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '058a-95-156-204-150.ngrok-free.app'. You may need to add '058a-95-156-204-150.ngrok-free.app' to ALLOWED_HOSTS.
+ERROR 2025-01-22 21:28:53,890 telegram_bot Exception while telegram handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 320, in message_handler
+    user= await get_user_from_id(update.effective_user.id);
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 31, in get_user_from_id
+    return User.objects.get(telegram_id=user_id)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 649, in get
+    raise self.model.DoesNotExist(
+        "%s matching query does not exist." % self.model._meta.object_name
+    )
+home.model.User.DoesNotExist: User matching query does not exist.
+ERROR 2025-01-22 21:28:53,899 telegram_bot Update that caused the error: Update(message=Message(channel_chat_created=False, chat=Chat(first_name='Константин', id=1809902418, last_name='Тулин', type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 22, 18, 28, 53, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='Константин', id=1809902418, is_bot=False, language_code='ru', last_name='Тулин', username='kgtulin'), group_chat_created=False, message_id=1544, supergroup_chat_created=False, text='df asdf asdfasdf'), update_id=77364232)
+ERROR 2025-01-22 21:29:04,029 telegram_bot Exception while telegram handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 320, in message_handler
+    user= await get_user_from_id(update.effective_user.id);
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\billing.py", line 31, in get_user_from_id
+    return User.objects.get(telegram_id=user_id)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 649, in get
+    raise self.model.DoesNotExist(
+        "%s matching query does not exist." % self.model._meta.object_name
+    )
+home.model.User.DoesNotExist: User matching query does not exist.
+ERROR 2025-01-22 21:29:04,031 telegram_bot Update that caused the error: Update(message=Message(channel_chat_created=False, chat=Chat(first_name='Константин', id=1809902418, last_name='Тулин', type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 22, 18, 29, 3, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='Константин', id=1809902418, is_bot=False, language_code='ru', last_name='Тулин', username='kgtulin'), group_chat_created=False, message_id=1546, supergroup_chat_created=False, text='fd asdfasdfasdf'), update_id=77364233)
+ERROR 2025-01-22 21:29:13,468 telegram_bot Exception while telegram handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 266, in on_subscription
+    await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("payment"), parse_mode="MarkdownV2")
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 2965, in send_message
+    return await super().send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 1019, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 610, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 731, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 619, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 354, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 648, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\request\_baserequest.py", line 202, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\request\_baserequest.py", line 383, in _request_wrapper
+    raise BadRequest(message)
+telegram.error.BadRequest: Can't parse entities: character '.' is reserved and must be escaped with the preceding '\'
+ERROR 2025-01-22 21:29:13,475 telegram_bot Update that caused the error: Update(callback_query=CallbackQuery(chat_instance='2254108387337509014', data='subscription', from_user=User(first_name='Константин', id=1809902418, is_bot=False, language_code='ru', last_name='Тулин', username='kgtulin'), id='7773471696031010216', message=Message(channel_chat_created=False, chat=Chat(first_name='Константин', id=1809902418, last_name='Тулин', type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 22, 18, 29, 7, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='InterWeb Neuro', id=7421812729, is_bot=True, username='InterWebNeuroBot'), group_chat_created=False, message_id=1550, reply_markup=InlineKeyboardMarkup(inline_keyboard=((InlineKeyboardButton(callback_data='select_network', text='Выбор нейросети'), InlineKeyboardButton(callback_data='subscription', text='Подписка'), InlineKeyboardButton(callback_data='contacts', text='Контакты')),)), supergroup_chat_created=False, text='Что вас интересует?')), update_id=77364236)
+ERROR 2025-01-22 21:29:18,591 telegram_bot Exception while telegram handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\telegram_bot.py", line 266, in on_subscription
+    await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("payment"), parse_mode="MarkdownV2")
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 2965, in send_message
+    return await super().send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 1019, in send_message
+    return await self._send_message(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<19 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 610, in _send_message
+    result = await super()._send_message(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<21 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 731, in _send_message
+    result = await self._post(
+             ^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 619, in _post
+    return await self._do_post(
+           ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_extbot.py", line 354, in _do_post
+    return await super()._do_post(
+           ^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\_bot.py", line 648, in _do_post
+    result = await request.post(
+             ^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\request\_baserequest.py", line 202, in post
+    result = await self._request_wrapper(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\request\_baserequest.py", line 383, in _request_wrapper
+    raise BadRequest(message)
+telegram.error.BadRequest: Can't parse entities: character '.' is reserved and must be escaped with the preceding '\'
+ERROR 2025-01-22 21:29:18,594 telegram_bot Update that caused the error: Update(callback_query=CallbackQuery(chat_instance='2254108387337509014', data='subscription', from_user=User(first_name='Константин', id=1809902418, is_bot=False, language_code='ru', last_name='Тулин', username='kgtulin'), id='7773471696843384449', message=Message(channel_chat_created=False, chat=Chat(first_name='Константин', id=1809902418, last_name='Тулин', type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 22, 18, 29, 7, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='InterWeb Neuro', id=7421812729, is_bot=True, username='InterWebNeuroBot'), group_chat_created=False, message_id=1550, reply_markup=InlineKeyboardMarkup(inline_keyboard=((InlineKeyboardButton(callback_data='select_network', text='Выбор нейросети'), InlineKeyboardButton(callback_data='subscription', text='Подписка'), InlineKeyboardButton(callback_data='contacts', text='Контакты')),)), supergroup_chat_created=False, text='Что вас интересует?')), update_id=77364238)
+ERROR 2025-01-23 00:55:04,586 telegram_bot Exception while telegram handling an update:
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 239, in __get__
+    rel_obj = self.field.get_cached_value(instance)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\fields\mixins.py", line 37, in get_cached_value
+    return instance._state.fields_cache[self.cache_name]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+KeyError: 'current_neural_network'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_application.py", line 1325, in process_update
+    await coroutine
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\telegram\ext\_handlers\basehandler.py", line 158, in handle_update
+    return await self.callback(update, context)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\chat_gpt.py", line 179, in continue_with_exists_chatgpt_dialog
+    assert user.current_neural_network is not None
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 257, in __get__
+    rel_obj = self.get_object(instance)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\fields\related_descriptors.py", line 220, in get_object
+    return qs.get(self.field.get_reverse_related_filter(instance))
+           ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 645, in get
+    num = len(clone)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 382, in __len__
+    self._fetch_all()
+    ~~~~~~~~~~~~~~~^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 1928, in _fetch_all
+    self._result_cache = list(self._iterable_class(self))
+                         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\query.py", line 91, in __iter__
+    results = compiler.execute_sql(
+        chunked_fetch=self.chunked_fetch, chunk_size=self.chunk_size
+    )
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\db\models\sql\compiler.py", line 1572, in execute_sql
+    cursor = self.connection.cursor()
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\utils\asyncio.py", line 24, in inner
+    raise SynchronousOnlyOperation(message)
+django.core.exceptions.SynchronousOnlyOperation: You cannot call this from an async context - use a thread or sync_to_async.
+ERROR 2025-01-23 00:55:04,595 telegram_bot Update that caused the error: Update(callback_query=CallbackQuery(chat_instance='2254108387337509014', data='continue_with_exists_chatgpt_dialog', from_user=User(first_name='Константин', id=1809902418, is_bot=False, language_code='ru', last_name='Тулин', username='kgtulin'), id='7773471696226009459', message=Message(channel_chat_created=False, chat=Chat(first_name='Константин', id=1809902418, last_name='Тулин', type=<ChatType.PRIVATE>, username='kgtulin'), date=datetime.datetime(2025, 1, 22, 21, 55, 1, tzinfo=<UTC>), delete_chat_photo=False, from_user=User(first_name='InterWeb Neuro', id=7421812729, is_bot=True, username='InterWebNeuroBot'), group_chat_created=False, message_id=1579, reply_markup=InlineKeyboardMarkup(inline_keyboard=((InlineKeyboardButton(callback_data='continue_with_new_chatgpt_dialog', text='Начать новый диалог'), InlineKeyboardButton(callback_data='continue_with_exists_chatgpt_dialog', text='Продолжить диалог')),)), supergroup_chat_created=False, text='Вижу вы вернулись!')), update_id=77364257)
+ERROR 2025-01-23 23:20:08,650 log Internal Server Error: /chatgpt_message
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 270, in chatgpt_message
+    "answer": render_markdown(message.answer)
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\render_markdown_message.py", line 36, in render_markdown
+    return md.render(text)
+           ~~~~~~~~~^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\main.py", line 291, in render
+    return self.renderer.render(self.parse(src, env), self.options, env)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 84, in render
+    result += self.rules[token.type](tokens, i, options, env)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 260, in fence
+    highlighted = options.highlight(
+                  ~~~~~~~~~~~~~~~~~^
+        token.content, langName, langAttrs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) or escapeHtml(token.content)
+    ^
+TypeError: highlight_code() takes 2 positional arguments but 3 were given
+ERROR 2025-01-23 23:21:21,817 log Internal Server Error: /chatgpt_message
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 270, in chatgpt_message
+    "answer": render_markdown_message(message.answer)
+              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\render_markdown_message.py", line 36, in render_markdown_message
+    return md.render(text)
+           ~~~~~~~~~^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\main.py", line 291, in render
+    return self.renderer.render(self.parse(src, env), self.options, env)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 84, in render
+    result += self.rules[token.type](tokens, i, options, env)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 260, in fence
+    highlighted = options.highlight(
+                  ~~~~~~~~~~~~~~~~~^
+        token.content, langName, langAttrs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) or escapeHtml(token.content)
+    ^
+TypeError: highlight_code() takes 2 positional arguments but 3 were given
+ERROR 2025-01-23 23:22:35,699 log Internal Server Error: /chatgpt_message
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 270, in chatgpt_message
+    "answer": render_markdown_message(message.answer)
+              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\render_markdown_message.py", line 35, in render_markdown_message
+    return md.render(text)
+           ~~~~~~~~~^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\main.py", line 291, in render
+    return self.renderer.render(self.parse(src, env), self.options, env)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 84, in render
+    result += self.rules[token.type](tokens, i, options, env)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 260, in fence
+    highlighted = options.highlight(
+                  ~~~~~~~~~~~~~~~~~^
+        token.content, langName, langAttrs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) or escapeHtml(token.content)
+    ^
+TypeError: highlight_code() takes 2 positional arguments but 3 were given
+ERROR 2025-01-23 23:24:04,449 log Internal Server Error: /chatgpt_message
+Traceback (most recent call last):
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\exception.py", line 42, in inner
+    response = await get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 518, in thread_handler
+    raise exc_info[1]
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\django\core\handlers\base.py", line 253, in _get_response_async
+    response = await wrapped_callback(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+        request, *callback_args, **callback_kwargs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 468, in __call__
+    ret = await asyncio.shield(exec_coro)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\current_thread_executor.py", line 40, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\asgiref\sync.py", line 522, in thread_handler
+    return func(*args, **kwargs)
+  File "C:\Projects\InterWebNeuro\mainsite\home\views.py", line 270, in chatgpt_message
+    "answer": render_markdown_message(message.answer)
+              ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "C:\Projects\InterWebNeuro\mainsite\home\render_markdown_message.py", line 35, in render_markdown_message
+    return md.render(text)
+           ~~~~~~~~~^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\main.py", line 291, in render
+    return self.renderer.render(self.parse(src, env), self.options, env)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 84, in render
+    result += self.rules[token.type](tokens, i, options, env)
+              ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "c:\Projects\InterWebNeuro\venv\Lib\site-packages\markdown_it\renderer.py", line 260, in fence
+    highlighted = options.highlight(
+                  ~~~~~~~~~~~~~~~~~^
+        token.content, langName, langAttrs
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) or escapeHtml(token.content)
+    ^
+TypeError: highlight_code() takes 2 positional arguments but 3 were given
