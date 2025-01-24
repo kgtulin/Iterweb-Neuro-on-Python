@@ -62,6 +62,19 @@ def make_tariff_detail(neural:str, tariff:str, cost:float, economy:float):
     return neural + " " + tariff + " " + fmt_num(cost) + " руб." + " Экономия "+ fmt_num(economy) + " руб."
 
 
+async def create_telegram_user(update: Update)->User:
+
+    assert update.effective_user is not None
+
+    full_name = update.effective_user.first_name
+    last_name= update.effective_user.last_name
+
+    if  last_name is not None: full_name= full_name + " " + last_name
+
+    return(await create_user_from_id(update.effective_user.id, str(update.effective_user.username), full_name))
+
+
+
 #"select" | "payment"
 @sync_to_async
 def get_neural_networks_keyboard(mode):
@@ -128,7 +141,7 @@ async def make_payment_neural_networks_handlers(bot: Application):
                     if await check_user_from_id(update.effective_user.id):
                         user=await get_user_from_id(update.effective_user.id)
                     else:
-                        user=await create_user_from_id(update.effective_user.id, str(update.effective_user.username), update.effective_user.first_name)
+                        user=await create_telegram_user(update)
 
                     await context.bot.send_message(user.telegram_id, text=f"Выберите тариф на {network.title}", reply_markup=await get_tariffs_keyboard(network), parse_mode="MarkdownV2")
                     
@@ -161,7 +174,7 @@ async def make_select_neural_networks_handlers(bot: Application):
                     if await check_user_from_id(update.effective_user.id):
                         user=await get_user_from_id(update.effective_user.id)
                     else:
-                        user=await create_user_from_id(update.effective_user.id, str(update.effective_user.username), update.effective_user.first_name)
+                        user=await create_telegram_user(update)
 
                     user.current_neural_network= network
                     await sync_to_async(user.save)()
@@ -199,7 +212,7 @@ async def make_tariffs_handlers(bot: Application):
                         if await check_user_from_id(update.effective_user.id):
                             user=await get_user_from_id(update.effective_user.id)
                         else:
-                            user=await create_user_from_id(update.effective_user.id, str(update.effective_user.username), update.effective_user.first_name)
+                            user=await create_telegram_user(update)
 
                         invoice=await create_invoice(user, tariff)
 
@@ -227,7 +240,7 @@ async def on_select_network(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if await check_user_from_id(update.effective_user.id):
             user=await get_user_from_id(update.effective_user.id)
         else:
-            user=await create_user_from_id(update.effective_user.id, str(update.effective_user.username), update.effective_user.first_name)
+            user=await create_telegram_user(update)
 
         neural = await sync_to_async(lambda: user.current_neural_network)()
 
@@ -252,7 +265,7 @@ async def on_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if await check_user_from_id(update.effective_user.id):
             user=await get_user_from_id(update.effective_user.id)
         else:
-            user=await create_user_from_id(update.effective_user.id, str(update.effective_user.username), update.effective_user.first_name)
+            user=await create_telegram_user(update)
 
         subscriptions= ["*"+escape_markdown(subscription)+"*" for subscription in await get_subscriptions_periods(user)]
 
@@ -317,7 +330,11 @@ async def message_handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
     if not update.effective_user: return
     if not update.message: return
 
-    user= await get_user_from_id(update.effective_user.id);
+    if check_user_from_id(update.effective_user.id):
+        user= await get_user_from_id(update.effective_user.id)
+    else:
+        user=await create_telegram_user(update)
+
     current_neural_network = await sync_to_async(lambda: user.current_neural_network)()
 
     if current_neural_network == None: 
