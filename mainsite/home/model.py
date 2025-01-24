@@ -40,7 +40,7 @@ class Tariff(models.Model):
     neural_network = models.ForeignKey("NeuralNetwork", on_delete=models.CASCADE, related_name="tariffs")
 
     def __str__(self):
-        return self.title
+        return self.neural_network.title + " - " + self.title
 
 
 class NeuralNetwork(models.Model):
@@ -157,6 +157,9 @@ class ChatGPTDialogMessage(models.Model):
 
     dialog = models.ForeignKey("ChatGPTDialog", on_delete=models.CASCADE, related_name="messages")
 
+    def __str__(self) -> str:
+        return self.question[0:100]+"..."
+
 
 class ChatGPTDialog(models.Model):
     class Meta:
@@ -165,3 +168,17 @@ class ChatGPTDialog(models.Model):
     title = models.CharField(max_length=255, default="")
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="dialogs")
     messages: models.Manager["ChatGPTDialogMessage"]
+
+    def __str__(self) -> str:
+
+        result= ""
+        
+        if self.user is not None:
+           result = str(self.user.name) + " ("+self.user.login+")"
+
+        if self.messages.count() > 0:
+            first=self.messages.first()
+            if first:
+                result = result + " - " + first.question[0:100]+"..."
+
+        return result
