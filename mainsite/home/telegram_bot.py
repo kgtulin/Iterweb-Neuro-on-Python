@@ -179,7 +179,11 @@ async def make_select_neural_networks_handlers(bot: Application):
                     user.current_neural_network= network
                     await sync_to_async(user.save)()
 
-                    await context.bot.send_message(user.telegram_id, text="Выбрана нейросеть \""+network.title+"\"")
+                    if check_subscription(user, network):
+                        await context.bot.send_message(user.telegram_id, text="Выбрана нейросеть \""+network.title+"\"")
+                    else:
+                        message="Подписка на нейросеть \"" + network.title + "\" закончилась.\n" + "Выберите тариф для возобновления подписки:"
+                        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_tariffs_keyboard(network))
             
             return handler
 
