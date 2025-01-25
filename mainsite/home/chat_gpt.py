@@ -68,6 +68,10 @@ def create_new_chatgpt_dialog(userId:int):
     dialog = ChatGPTDialog(user=user)
     dialog.save()
 
+    #Удаляем все старые диалоги
+    for dlg in user.dialogs.all():
+        if dlg!=dialog: dlg.delete()
+
     return dialog
 
 @sync_to_async
