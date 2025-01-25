@@ -181,6 +181,7 @@ async def make_select_neural_networks_handlers(bot: Application):
 
 
                     if check_subscription(user, network):
+                        conlog("Subscription checked")
                         await context.bot.send_message(user.telegram_id, text="Выбрана нейросеть \""+network.title+"\"")
                     else:
                         message="Подписка на нейросеть \"" + network.title + "\" закончилась.\n" + "Выберите тариф для возобновления подписки:"
