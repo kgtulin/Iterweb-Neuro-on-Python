@@ -138,7 +138,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     user= async_to_sync(get_user_from_id)(update.effective_user.id)
     assert user.current_neural_network is not None
 
-    telegram_msg = async_to_sync(context.bot.send_message)(user.telegram_id, text="Обработка сообщения, пожалуйста, подождите...")
+    telegram_msg = async_to_sync(context.bot.send_message)(user.telegram_id, text="Обработка запроса, пожалуйста, подождите...")
 
     client = OpenAI(api_key=os.getenv("OPEN_AI_KEY"))
     try:
