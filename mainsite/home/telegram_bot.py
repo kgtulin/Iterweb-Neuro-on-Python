@@ -295,7 +295,8 @@ async def on_contacts(update: Update, context: ContextTypes.DEFAULT_TYPE):
             
             if await check_user_from_id(update.effective_user.id):
                 user=await get_user_from_id(update.effective_user.id)
-                await context.bot.send_message(user.telegram_id, text="E-Mail: info@interweb.agency\nЧат поддержки: @kgtulin")
+                #await context.bot.send_message(user.telegram_id, text="E-Mail: info@interweb.agency\nЧат поддержки: @kgtulin")
+                await context.bot.send_message(user.telegram_id, text="Чат поддержки: @kktulin")
 
 
 # Обработчик команды /start
