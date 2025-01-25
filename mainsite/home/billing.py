@@ -182,6 +182,6 @@ def check_subscription(user:User, neural_network: NeuralNetwork) -> bool:
 
     subscription = async_to_sync(get_user_subscription)(user, neural_network)
 
-
-    if current_date.replace(tzinfo=None)>subscription.paid_till.replace(tzinfo=None) and subscription.query_count==0: return False
+    if subscription.query_count > 0: return True;
+    if current_date > subscription.paid_till.replace(tzinfo=None): return False
     else: return True 

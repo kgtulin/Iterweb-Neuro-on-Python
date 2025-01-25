@@ -179,6 +179,7 @@ async def make_select_neural_networks_handlers(bot: Application):
                     user.current_neural_network= network
                     await sync_to_async(user.save)()
 
+
                     if check_subscription(user, network):
                         await context.bot.send_message(user.telegram_id, text="Выбрана нейросеть \""+network.title+"\"")
                     else:
