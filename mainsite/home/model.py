@@ -47,6 +47,8 @@ class NeuralNetwork(models.Model):
     class Meta:
         ordering = ['pk']
 
+    description = models.TextField(default="", help_text="Описание модели", blank=True, null=True)
+    
     name = models.CharField(max_length=255, default="")
     title = models.CharField(max_length=255, default="")
     active = models.BooleanField(default=False)

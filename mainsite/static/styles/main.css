@@ -119,10 +119,11 @@ div.site-header {
 }
 
 .copyright {
-    padding-top:5px;
+    padding-top:10px;
+    padding-bottom:10px;
     padding-bottom:5px;
     flex-basis:25px; background:black;
-    font-family: "Arial Black";
+    font-family: "Arial";
     font-size:var(--main-font-size);
     color:white;
     text-align: center;
@@ -169,7 +170,7 @@ div.site-header {
     display: none;
 }
 
-@media (min-width: 1180px){
+@media (min-width: 11800px){
     .main_page .info {
         flex-basis: 50%;
         margin-right:var(--main-margin);

@@ -20,32 +20,40 @@
 </head>
 
 <body>
-<div style="display:flex; flex-direction: column; height: 100vh">
 
-    <div class="site-header">
-        <div class="chat-gpt"><img src="/static/pic/chatgpt.png"/></div>
-        <div class="left-lines"><img src="/static/pic/leftlines.png"/></div>
-        <div class="logo"><a href="/"><img src="/static/pic/logo.png"/></a></div>
-        <div class="right-lines"><img src="/static/pic/rightlines.png"/></div>
-        <div class="telegram"><img src="/static/pic/telegram.png"/></div>
+<div style="display:flex; flex-direction: row;">
+    
+    <div style="flex-grow:1">&nbsp;</div>
+
+    <div style="display:flex; flex-direction: column; height: 100vh; flex-grow:2; max-width:1280px;">
+        <div class="site-header">
+            <div class="chat-gpt"><img src="/static/pic/chatgpt.png"/></div>
+            <div class="left-lines"><img src="/static/pic/leftlines.png"/></div>
+            <div class="logo"><a href="/"><img src="/static/pic/logo.png"/></a></div>
+            <div class="right-lines"><img src="/static/pic/rightlines.png"/></div>
+            <div class="telegram"><img src="/static/pic/telegram.png"/></div>
+        </div>
+
+        <div class="vspacer"></div>
+
+        <div style="flex-grow: 2;">
+            {%block content%}{%endblock%}
+        </div>
+
+
+
+
+        <div class="vspacer"></div>
+
+        <div class="copyright">
+            Copyright &copy; InterWeb 2025.<br/>
+            <a href="/oferta" style="color:white">Публичная оферта</a>
+        </div>
     </div>
 
-    <div class="vspacer"></div>
-
-    <div style="flex-grow: 2;">
-        {%block content%}{%endblock%}
-    </div>
-
-
-
-
-    <div class="vspacer"></div>
-
-    <div class="copyright">
-        Copyright &copy; InterWeb 2025.<br/>
-        <a href="/oferta" style="color:white">Публичная оферта</a>
-    </div>
-
+    <div style="flex-grow:1">&nbsp;</div>
+    
 </div>
+
 </body>
 </html>
