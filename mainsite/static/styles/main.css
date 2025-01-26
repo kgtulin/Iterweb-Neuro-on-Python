@@ -206,7 +206,7 @@ div.site-header {
 .tariffs .neural {
     grid-column: span 4;
     text-align:left;
-    font-weight: bold;
+    font-weight: normal;
     padding:8px;
     background-color: white;
 }

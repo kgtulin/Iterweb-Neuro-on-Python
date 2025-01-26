@@ -78,7 +78,12 @@
                     <div class="tariffs">
                         {% for neural in neural_networks  %}
 
-                            <div class="neural">{{neural.title}}</div>
+                            <div class="neural">
+                                
+                                <b>{{neural.title}}</b><br/>
+                                {{neural.description|safe}}
+
+                            </div>
 
                             <div class="header">Тариф</div>
                             <div class="header">Стоимость</div>

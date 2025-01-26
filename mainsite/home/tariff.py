@@ -12,7 +12,7 @@ def get_tariffs():
         if not network.active: continue
         if network.tariffs.count()==0 :continue
         
-        nn_record = {"id": network.pk, "real_name":str, "title":network.title, "tariffs": [], "a":network.active}
+        nn_record = {"id": network.pk, "real_name":str, "title":network.title, "description":network.description, "tariffs": [], "a":network.active}
         result.append(nn_record)
 
         tariff_list = network.tariffs.all()
