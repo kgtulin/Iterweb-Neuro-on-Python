@@ -204,10 +204,10 @@ div.site-header {
 }
 
 .tariffs .neural {
-    grid-column: span 4;
+    /* grid-column: span 4; */
     text-align:left;
     font-weight: normal;
-    padding:8px;
+    /* padding:8px; */
     background-color: white;
 }
 

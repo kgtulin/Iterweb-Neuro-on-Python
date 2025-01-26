@@ -75,7 +75,7 @@
                     <p>Подписка НЕ возобновляется автоматически</p>
 
 
-                    <div class="tariffs">
+
                         {% for neural in neural_networks  %}
 
                             <div class="neural">
@@ -85,31 +85,32 @@
 
                             </div>
 
-                            <div class="header">Тариф</div>
-                            <div class="header">Стоимость</div>
-                            <div class="header">Экономия</div>
-                            <div class="header">&nbsp;</div>
+                            <div class="tariffs">
+                                <div class="header">Тариф</div>
+                                <div class="header">Стоимость</div>
+                                <div class="header">Экономия</div>
+                                <div class="header">&nbsp;</div>
 
 
-                            {% for tariff in neural.tariffs %}
+                                {% for tariff in neural.tariffs %}
 
-                                <div class="cell">{{ tariff.title }}</div>
-                                <div class="cell">{{ tariff.cost }} руб.</div>
-                                <div class="cell">{{ tariff.economy }} руб.</div>
-                                <div class="cell">
+                                    <div class="cell">{{ tariff.title }}</div>
+                                    <div class="cell">{{ tariff.cost }} руб.</div>
+                                    <div class="cell">{{ tariff.economy }} руб.</div>
+                                    <div class="cell">
 
 
-                                    {% if user %}
-                                        <button onclick="window.open('/payment_from_site?tariff_id={{tariff.id }}&user={{user.telegram_id}}', '_self')">Оплатить подписку</button>
-                                    {% else %}
-                                        <button disabled="true" title="Войдите для оплаты подписки">Войдите для оплаты</button>
-                                    {%endif%}
+                                        {% if user %}
+                                            <button onclick="window.open('/payment_from_site?tariff_id={{tariff.id }}&user={{user.telegram_id}}', '_self')">Оплатить подписку</button>
+                                        {% else %}
+                                            <button disabled="true" title="Войдите для оплаты подписки">Войдите для оплаты</button>
+                                        {%endif%}
 
-                                </div>
-                            {%endfor %}
+                                    </div>
+                                {%endfor %}
+                            </div>
 
                         {% endfor %}
-                    </div>
 
                     <p>Доступ к сервису открывается сразу после оплаты.</p>
                     <p>При непредвиденной задержке <a href="https://t.me/kgtulin" target="_blank"><b>напишите нам</b></a>.</p>
