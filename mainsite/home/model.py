@@ -89,7 +89,7 @@ class Subscription(models.Model):
     paid_till = models.DateTimeField(auto_now=False, auto_now_add=False)
     query_count = models.IntegerField(default=0)
 
-    neural_network = models.ForeignKey("NeuralNetwork", on_delete=models.SET_NULL, related_name="subscriptions", null=True)
+    neural_network = models.ForeignKey("NeuralNetwork", on_delete=models.CASCADE, related_name="subscriptions", null=True)
 
     #neural_network = models.OneToOneField(
     #    NeuralNetwork,
