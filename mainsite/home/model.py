@@ -149,7 +149,7 @@ class Invoice(models.Model):
     def __str__(self):
 
         userName =""
-        if self.user is not None and self.user.name is not None: user = self.user.name + " ("+self.user.login+")"
+        if self.user is not None : user = (self.user.name or "") + " ("+self.user.login+")"
 
         return self.title + "- Для " + userName + " - Оплачено: " +str(self.paid)+ " - Дата платежа: " + self.payment_date.strftime("%d.%m.%Y %H:%M:%S")
 
