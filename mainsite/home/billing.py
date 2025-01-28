@@ -1,4 +1,5 @@
 from datetime import datetime
+import os
 from typing import Optional, cast
 
 from asgiref.sync import async_to_sync, sync_to_async
@@ -72,7 +73,11 @@ def get_user_subscription(user:User, neural_network:NeuralNetwork) -> Subscripti
         if subscription.neural_network == neural_network:
             return subscription
 
-    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=datetime.now().replace(hour=0, minute=0, second=0, microsecond=0), query_count=0)
+    
+    date = datetime.now()
+    date = date + relativedelta(days=+int(os.getenv("TRIAL_PERIOD", 5)))
+
+    subscription = Subscription(title=neural_network.title, neural_network=neural_network, user=user, paid_till=date, query_count=0)
     subscription.save()
 
     return subscription
