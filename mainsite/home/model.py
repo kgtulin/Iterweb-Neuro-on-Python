@@ -147,7 +147,11 @@ class Invoice(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="invoices")
 
     def __str__(self):
-        return self.title + " - Оплачено: " +str(self.paid)+ " - Дата платежа: " + self.payment_date.strftime("%d.%m.%Y %H:%M:%S")
+
+        userName =""
+        if self.user is not None and self.user.name is not None: user = self.user.name + " ("+self.user.login+")"
+
+        return self.title + "- Для " + userName + " - Оплачено: " +str(self.paid)+ " - Дата платежа: " + self.payment_date.strftime("%d.%m.%Y %H:%M:%S")
 
 
 class ChatGPTDialogMessage(models.Model):
