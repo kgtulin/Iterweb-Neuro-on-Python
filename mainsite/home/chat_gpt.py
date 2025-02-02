@@ -154,8 +154,8 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     #for chunk in stream:
     #    if chunk.choices[0].delta.content is not None:
     #        full_text+=chunk.choices[0].delta.content
-    
-    async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
+    if full_text is not None:
+        async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
 
     parts = split_text(full_text, 4096)
