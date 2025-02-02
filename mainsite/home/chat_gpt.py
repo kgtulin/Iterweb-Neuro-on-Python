@@ -149,38 +149,24 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
 
     full_text = ""
 
-    error:bool = False
-
     for chunk in stream:
-
-        if chunk.choices[0].delta.content is not None:            
-            
-            if len(chunk.choices[0].delta.content) == 0: continue
-            
+        if chunk.choices[0].delta.content is not None:
             full_text+=chunk.choices[0].delta.content
-
-            try:                
-                async_to_sync(telegram_msg.edit_text)(full_text)
-            except Exception as e:                
-                if not error:
-                    async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
-                error=True
-
-    async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
     
-    #async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
+    async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
 
-    #parts = split_text(full_text, 4096)
-    #try:
-    #    for part in parts:
-    #        #async_to_sync(telegram_msg.edit_text)(full_text)
-    #        async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
+    parts = split_text(full_text, 4096)
 
-    #except Exception as e:
-    #    async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
-    #    async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
-    #    raise e
+    try:
+        for part in parts:
+            #async_to_sync(telegram_msg.edit_text)(full_text)
+            async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
+
+    except Exception as e:
+        async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
+        async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
+        raise e
 
 
     async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
