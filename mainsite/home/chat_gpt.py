@@ -149,7 +149,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
         raise e
 
-    full_text = str(completion.choices[0].message)
+    full_text = completion.choices[0].message.content
 
     #for chunk in stream:
     #    if chunk.choices[0].delta.content is not None:
