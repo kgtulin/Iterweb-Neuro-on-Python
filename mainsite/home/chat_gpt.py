@@ -18,6 +18,8 @@ from collections import namedtuple
 
 from home.tools import conlog
 
+from render_markdown_message import render_markdown
+
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
 
@@ -163,7 +165,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     try:
         for part in parts:
             #async_to_sync(telegram_msg.edit_text)(full_text)
-            async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
+            async_to_sync(context.bot.send_message)(user.telegram_id, text=render_markdown(part), parse_mode='HTML')
 
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
