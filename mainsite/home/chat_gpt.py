@@ -18,7 +18,7 @@ from collections import namedtuple
 
 from home.tools import conlog
 
-from render_markdown_message import render_markdown
+from home.render_markdown_message import render_markdown
 
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
