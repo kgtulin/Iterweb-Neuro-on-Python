@@ -154,10 +154,13 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     for chunk in stream:
 
         if chunk.choices[0].delta.content is not None:            
+            
+            if len(chunk.choices[0].delta.content) == 0: continue
+            
             full_text+=chunk.choices[0].delta.content
-            try:
-                if len(full_text) > 0:
-                    async_to_sync(telegram_msg.edit_text)(full_text)
+
+            try:                
+                async_to_sync(telegram_msg.edit_text)(full_text)
             except Exception as e:                
                 if not error:
                     async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
