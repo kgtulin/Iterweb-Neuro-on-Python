@@ -141,17 +141,19 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     telegram_msg = async_to_sync(context.bot.send_message)(user.telegram_id, text="Обработка запроса, пожалуйста, подождите...")
 
     client = OpenAI(api_key=os.getenv("OPEN_AI_KEY"))
+
     try:
-        stream = client.chat.completions.create(model = user.current_neural_network.name, messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id), stream=True)
+        completion = client.chat.completions.create(model = user.current_neural_network.name, messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id))
+        
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
         raise e
 
-    full_text = ""
+    full_text = str(completion.choices[0].message)
 
-    for chunk in stream:
-        if chunk.choices[0].delta.content is not None:
-            full_text+=chunk.choices[0].delta.content
+    #for chunk in stream:
+    #    if chunk.choices[0].delta.content is not None:
+    #        full_text+=chunk.choices[0].delta.content
     
     async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
