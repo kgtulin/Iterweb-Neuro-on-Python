@@ -214,18 +214,13 @@ def yookassa(request:HttpRequest):
     invoice_id = data['object']['metadata']['invoice_id']
     assert invoice_id is not None
 
-    conlog("invoice_id", invoice_id)
-
     invoice = Invoice.objects.get(pk=invoice_id)
-
-    return HttpResponse(f"OK{invoice.pk}", 200)
 
     if data.status == "succeeded":                
         async_to_sync(post_invoice)(invoice.pk)
         user = invoice.user
         async_to_sync(telegram_bot.bot.send_message)(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!")
         return HttpResponse(f"OK{invoice.pk}", 200)
-
 
     return HttpResponse("ERROR", 500)
 
