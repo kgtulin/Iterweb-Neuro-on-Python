@@ -171,7 +171,7 @@ def payment_create(request:HttpRequest):
 
     elif(invoice.query_count !=0):
         descr = f"{invoice.neural_network.title}, {invoice.query_count} запросов."
-            
+
     descr+=f" Сумма: {sum_str}  руб."
 
     
@@ -194,7 +194,14 @@ def payment_create(request:HttpRequest):
 
         }, uuid.uuid4())
 
-    assert payment.confirmation is not None
+    assert payment.confirmation is not None 
+    assert payment.id is not None
+
+    invoice.payment_id = payment.id
+    invoice.save()
+
+    conlog("payment_id_out: "+payment.id)
+
     return redirect(payment.confirmation.confirmation_url)
 
 
@@ -205,9 +212,15 @@ def yookassa(request:HttpRequest):
     data = json.loads( request.body.decode('utf-8') )
 
     invoice_id = data['object']['metadata']['invoice_id']
+    payment_id = data['object']["id"]
+
+    conlog("payment_id_in: "+payment_id)
+
     assert invoice_id is not None
 
     invoice = Invoice.objects.get(pk=invoice_id)
+
+    assert invoice.payment_id == payment_id
 
     if data['object']["status"] == "succeeded":
 
