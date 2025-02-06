@@ -217,3 +217,24 @@ def create_yk_payment(invoice, descr):
         }, uuid.uuid4())
     
     return payment
+
+def get_invoice_description(invoice:Invoice) -> str:
+
+    descr =""
+    sum_str = f"{invoice.sum:,.2f}".replace(',', ' ')
+
+    assert invoice.neural_network is not None
+    assert invoice.user is not None
+
+    if invoice.day_count != 0:
+        descr = f"{invoice.neural_network.title}, подписка на {invoice.day_count} дн. для {invoice.user.login}"
+
+    elif(invoice.month_count != 0):
+        descr = f"{invoice.neural_network.title}, подписка на {invoice.month_count} мес. для {invoice.user.login}"
+
+    elif(invoice.query_count !=0):
+        descr = f"{invoice.neural_network.title}, {invoice.query_count} запросов. для {invoice.user.login}"
+
+    descr+=f" Сумма: {sum_str}  руб."
+    
+    return descr

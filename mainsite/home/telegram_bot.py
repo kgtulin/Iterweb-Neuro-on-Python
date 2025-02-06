@@ -9,7 +9,7 @@ from asgiref.sync import async_to_sync, sync_to_async
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from home.billing import (check_subscription, check_user_from_id, create_invoice,
-                          create_user_from_id, create_yk_payment, get_subscriptions_periods,
+                          create_user_from_id, create_yk_payment, get_invoice_description, get_subscriptions_periods,
                           get_user_from_id, make_tariff_title)
 from home.model import NeuralNetwork, Tariff, User
 from home.tools import conlog, fmt_num
@@ -221,7 +221,8 @@ async def make_tariffs_handlers(bot: Application):
 
                         invoice=await create_invoice(user, tariff)
 
-                        descr = "Тариф: " + await make_tariff_title(network, tariff)
+                        descr = get_invoice_description(invoice)
+
                         payment = create_yk_payment(invoice, descr)
                         assert payment.confirmation is not None 
                         assert payment.id is not None

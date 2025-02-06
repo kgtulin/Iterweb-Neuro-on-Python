@@ -14,7 +14,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from home import telegram_bot
 from home.billing import (check_subscription, check_user_from_id,
-                          create_invoice, create_user_from_id, create_yk_payment, get_invoice,
+                          create_invoice, create_user_from_id, create_yk_payment, get_invoice, get_invoice_description,
                           get_subscription_period, get_user_from_id,
                           post_invoice)
 from home.model import (ChatGPTDialogMessage, Invoice, NeuralNetwork, Tariff,
@@ -159,23 +159,8 @@ def payment_create(request:HttpRequest):
     if user == None:  return redirect("/")
 
     assert invoice.neural_network is not None
-
-    descr =""
-    sum_str = f"{invoice.sum:,.2f}".replace(',', ' ')
-
-    if invoice.day_count != 0:
-        descr = f"{invoice.neural_network.title}, подписка на {invoice.day_count} дн."
-
-    elif(invoice.month_count != 0):
-        descr = f"{invoice.neural_network.title}, подписка на {invoice.month_count} мес."
-
-    elif(invoice.query_count !=0):
-        descr = f"{invoice.neural_network.title}, {invoice.query_count} запросов."
-
-    descr+=f" Сумма: {sum_str}  руб."
-
     
-    payment = create_yk_payment(invoice, descr)
+    payment = create_yk_payment(invoice, get_invoice_description(invoice))
     assert payment.confirmation is not None 
     assert payment.id is not None
 
