@@ -14,7 +14,7 @@ from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import redirect, render
 from home import telegram_bot
 from home.billing import (check_subscription, check_user_from_id,
-                          create_invoice, create_user_from_id, get_invoice,
+                          create_invoice, create_user_from_id, create_yk_payment, get_invoice,
                           get_subscription_period, get_user_from_id,
                           post_invoice)
 from home.model import (ChatGPTDialogMessage, Invoice, NeuralNetwork, Tariff,
@@ -175,32 +175,12 @@ def payment_create(request:HttpRequest):
     descr+=f" Сумма: {sum_str}  руб."
 
     
-    Configuration.account_id = os.getenv("YOO_KASSA_ID")
-    Configuration.secret_key = os.getenv("YOO_KASSA_KEY")
-
-    payment = Payment.create({
-        "amount": {
-            "value": invoice.sum,
-            "currency": "RUB"
-        },
-        "confirmation": {
-            "type": "redirect",
-            "return_url": "http://interweb.agency/payment_success?invoice_id="+str(invoice.pk)
-        },
-        "capture": True,
-        "description": descr,
-        "test": True,
-        "metadata": {"invoice_id": invoice.pk}
-
-        }, uuid.uuid4())
-
+    payment = create_yk_payment(invoice, descr)
     assert payment.confirmation is not None 
     assert payment.id is not None
 
     invoice.payment_id = payment.id
     invoice.save()
-
-    conlog("payment_id_out: "+payment.id)
 
     return redirect(payment.confirmation.confirmation_url)
 

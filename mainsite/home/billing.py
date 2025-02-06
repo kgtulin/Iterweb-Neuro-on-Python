@@ -1,12 +1,15 @@
 from datetime import datetime
 import os
 from typing import Optional, cast
+import uuid
 
 from asgiref.sync import async_to_sync, sync_to_async
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
 from home.model import Invoice, NeuralNetwork, Subscription, Tariff, User
 from home.tools import fmt_num
+
+from yookassa import Configuration, Payment
 
 
 @sync_to_async
@@ -190,3 +193,27 @@ def check_subscription(user:User, neural_network: NeuralNetwork) -> bool:
     if subscription.query_count > 0: return True;
     if current_date > subscription.paid_till.replace(tzinfo=None): return False
     else: return True 
+
+
+def create_yk_payment(invoice, descr):
+
+    Configuration.account_id = os.getenv("YOO_KASSA_ID")
+    Configuration.secret_key = os.getenv("YOO_KASSA_KEY")
+
+    payment = Payment.create({
+        "amount": {
+            "value": invoice.sum,
+            "currency": "RUB"
+        },
+        "confirmation": {
+            "type": "redirect",
+            "return_url": "http://interweb.agency/payment_success?invoice_id="+str(invoice.pk)
+        },
+        "capture": True,
+        "description": descr,
+        "test": True,
+        "metadata": {"invoice_id": invoice.pk}
+
+        }, uuid.uuid4())
+    
+    return payment
