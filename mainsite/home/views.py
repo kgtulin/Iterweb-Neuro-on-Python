@@ -192,7 +192,7 @@ def payment_create(request:HttpRequest):
         },
         "confirmation": {
             "type": "redirect",
-            "return_url": "http://interweb.agency/payment_success"
+            "return_url": "http://interweb.agency/payment_success?invoice_id="+str(invoice.pk)
         },
         "capture": True,
         "description": descr,
@@ -212,6 +212,8 @@ def yookassa(request:HttpRequest):
 
     data = json.loads(request.body.decode('utf-8'))
     invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
+
+    conlog(data)
 
     if data.status == "succeeded":                
         async_to_sync(post_invoice)(invoice.pk)
@@ -250,7 +252,9 @@ def payment_result(request:HttpRequest) -> HttpResponse:
 
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.
 async def payment_success(request:HttpRequest) -> HttpResponse:
-    invoice = await get_invoice(int(request.GET.get("InvId") or ""))
+
+    invoice = await get_invoice(int(request.GET.get("invoice_id") or ""))
+
     return render(request, "home/payment_success.html", {
 
         "server_data": {**SERVER_DATA},
