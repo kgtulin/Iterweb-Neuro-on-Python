@@ -47,13 +47,6 @@ async def get_active_subscriptions(user: User) -> List[str]:
     return result
 
 
-def check_sign(sum: str, invoice_id: int, password: str, sign: str) -> bool:
-
-    hash_object = hashlib.md5(f"{sum}:{invoice_id}:{password}".encode('utf-8'))
-    hash_hex = hash_object.hexdigest().upper()
-    return sign.upper() == hash_hex
-
-
 def home(request):
 
     user: User | None = None
@@ -216,7 +209,8 @@ def yookassa(request:HttpRequest):
 
     invoice = Invoice.objects.get(pk=invoice_id)
 
-    if data.status == "succeeded":                
+    if data['object']["status"] == "succeeded":
+
         async_to_sync(post_invoice)(invoice.pk)
         user = invoice.user
         async_to_sync(telegram_bot.bot.send_message)(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!")
