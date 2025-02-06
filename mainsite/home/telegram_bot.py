@@ -9,7 +9,7 @@ from asgiref.sync import async_to_sync, sync_to_async
 from django.http import HttpRequest, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from home.billing import (check_subscription, check_user_from_id, create_invoice,
-                          create_user_from_id, get_subscriptions_periods,
+                          create_user_from_id, create_yk_payment, get_subscriptions_periods,
                           get_user_from_id, make_tariff_title)
 from home.model import NeuralNetwork, Tariff, User
 from home.tools import conlog, fmt_num
@@ -221,13 +221,21 @@ async def make_tariffs_handlers(bot: Application):
 
                         invoice=await create_invoice(user, tariff)
 
+                        descr = "Тариф: " + await make_tariff_title(network, tariff)
+                        payment = create_yk_payment(invoice, descr)
+                        assert payment.confirmation is not None 
+                        assert payment.id is not None
+
+                        invoice.payment_id = payment.id
+                        invoice.save()
+
                         keyboard = [[
-                            InlineKeyboardButton("Открыть", url=f"{os.getenv('APP_URL')}/payment_confirm?invoice_id={invoice.pk}")
+                            InlineKeyboardButton("Оплатить", url=payment.confirmation.confirmation_url)
                         ]]
 
                         reply_markup = InlineKeyboardMarkup(keyboard)
 
-                        await context.bot.send_message(user.telegram_id, text="Оплата тарифа: " + await make_tariff_title(network, tariff)  +  " через сайт", reply_markup=reply_markup)
+                        await context.bot.send_message(user.telegram_id, text=descr, reply_markup=reply_markup)
                 return handler
 
             bot.add_handler(CallbackQueryHandler(create_handler(network, tariff), pattern=hander_data))    
