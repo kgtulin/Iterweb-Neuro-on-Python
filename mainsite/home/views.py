@@ -210,7 +210,7 @@ def yookassa(request:HttpRequest):
 
     from home.telegram_bot import telegram_bot
 
-    data = json.loads(request.body.decode('utf-8'))
+    data = json.loads( request.body.decode('utf-8') )
     invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
 
     conlog(data)
