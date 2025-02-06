@@ -208,7 +208,10 @@ def payment_create(request:HttpRequest):
 @csrf_exempt
 def yookassa(request:HttpRequest):
 
-    conlog(request.body)
+    data = json.loads(request.body.decode('utf-8'))
+    if data.status == "succeeded":
+        invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
+        async_to_sync(post_invoice)(invoice.pk)
 
     return HttpResponse("OK", 200)
 
