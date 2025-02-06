@@ -213,7 +213,7 @@ def yookassa(request:HttpRequest):
     data = json.loads( request.body.decode('utf-8') )
     invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
 
-    conlog(data)
+    conlog("data:", data)
 
     if data.status == "succeeded":                
         async_to_sync(post_invoice)(invoice.pk)
