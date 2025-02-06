@@ -215,6 +215,8 @@ def yookassa(request:HttpRequest):
 
     conlog("data:", data)
 
+    return HttpResponse(f"OK{invoice.pk}", 200)
+
     if data.status == "succeeded":                
         async_to_sync(post_invoice)(invoice.pk)
         user = invoice.user
