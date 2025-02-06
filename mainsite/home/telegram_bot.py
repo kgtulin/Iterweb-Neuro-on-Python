@@ -143,7 +143,7 @@ async def make_payment_neural_networks_handlers(bot: Application):
                     else:
                         user=await create_telegram_user(update)
 
-                    await context.bot.send_message(user.telegram_id, text=f"Выберите тариф на {network.title}", reply_markup=await get_tariffs_keyboard(network), parse_mode="MarkdownV2")
+                    await context.bot.send_message(user.telegram_id, text=f"Выберите тариф на {network.title}", reply_markup=await get_tariffs_keyboard(network), parse_mode="Markdown")
                     
             return handler
         bot.add_handler(CallbackQueryHandler(create_handler(network), pattern=hander_data))
@@ -262,7 +262,7 @@ async def on_select_network(update: Update, context: ContextTypes.DEFAULT_TYPE):
         if neural: message="Текущая нейросеть: *"+ escape_markdown(neural.title) + "*\\.\n\n"
         message +=  "Выберите нейросеть из списка:"
 
-        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("select"), parse_mode="MarkdownV2")
+        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("select"), parse_mode="Markdown")
 
 
 
@@ -289,7 +289,7 @@ async def on_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE):
         else:
             message = "Для активации подписки выберите нейросеть."
 
-        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("payment"), parse_mode="MarkdownV2")
+        await context.bot.send_message(user.telegram_id, text=message, reply_markup=await get_neural_networks_keyboard("payment"), parse_mode="Markdown")
 
 
 async def on_contacts(update: Update, context: ContextTypes.DEFAULT_TYPE):
