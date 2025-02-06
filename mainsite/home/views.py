@@ -209,11 +209,12 @@ def payment_create(request:HttpRequest):
 def yookassa(request:HttpRequest):    
 
     from home.telegram_bot import telegram_bot
-
     data = json.loads( request.body.decode('utf-8') )
-    invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
 
     conlog("data:", data)
+
+
+    invoice = Invoice.objects.get(pk=data.metadata.invoice_id)    
 
     return HttpResponse(f"OK{invoice.pk}", 200)
 
