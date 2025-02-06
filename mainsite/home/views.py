@@ -206,14 +206,21 @@ def payment_create(request:HttpRequest):
 
 
 @csrf_exempt
-def yookassa(request:HttpRequest):
+def yookassa(request:HttpRequest):    
+
+    from home.telegram_bot import telegram_bot
 
     data = json.loads(request.body.decode('utf-8'))
-    if data.status == "succeeded":
-        invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
-        async_to_sync(post_invoice)(invoice.pk)
+    invoice = Invoice.objects.get(pk=data.metadata.invoice_id)
 
-    return HttpResponse("OK", 200)
+    if data.status == "succeeded":                
+        async_to_sync(post_invoice)(invoice.pk)
+        user = invoice.user
+        async_to_sync(telegram_bot.bot.send_message)(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!")
+        return HttpResponse(f"OK{invoice.pk}", 200)
+
+
+    return HttpResponse("ERROR", 500)
 
 
 #ResultURL предназначен для получения Вашей системой оповещения об успешном платеже в автоматическом режиме
