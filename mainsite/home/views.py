@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import hmac
+from importlib import metadata
 import json
 import os
 import urllib.parse
@@ -28,6 +29,8 @@ from markdown.treeprocessors import Treeprocessor
 from home.render_markdown_message import render_markdown
 from mainsite.settings import SERVER_DATA
 
+from yookassa import Configuration, Payment
+import uuid
 
 async def get_active_subscriptions(user: User) -> List[str]:
 
@@ -149,62 +152,62 @@ def payment_from_site(request:HttpRequest):
         
     invoice = async_to_sync(create_invoice)(user, tariff)
       
-    return redirect("/payment_confirm?invoice_id=" + str(invoice.pk))
+    return redirect("/payment_create?invoice_id=" + str(invoice.pk))
 
 
 #Страница подтверждения оплаты. На странице формируется ссылка на платеж в платежной системе
-def payment_confirm(request:HttpRequest):
+def payment_create(request:HttpRequest):
 
     invoice = Invoice.objects.get(pk=request.GET.get("invoice_id"))
     
-    sum = int(invoice.sum)
-
-    sum_str = f"{sum:,.2f}".replace(',', ' ')
-
     user=invoice.user
     if user == None:  return redirect("/")
 
+    assert invoice.neural_network is not None
 
-    robokassa_login = os.getenv("ROBOKASSA_LOGIN")
-
-    if(invoice.neural_network == None): return redirect("/");
-
-    # Вычисление хэша MD5
-    hash_string = f"{robokassa_login}:{sum}:{invoice.pk}:{os.getenv('ROBOKASSA_PASSWORD1')}"
-
-    hash = hashlib.md5(hash_string.encode()).hexdigest()
-
-    period=""
+    descr =""
+    sum_str = f"{invoice.sum:,.2f}".replace(',', ' ')
 
     if invoice.day_count != 0:
-        period = f"{invoice.neural_network.title}, подписка на {invoice.day_count} дн."
+        descr = f"{invoice.neural_network.title}, подписка на {invoice.day_count} дн."
 
     elif(invoice.month_count != 0):
-        period = f"{invoice.neural_network.title}, подписка на {invoice.month_count} мес."
+        descr = f"{invoice.neural_network.title}, подписка на {invoice.month_count} мес."
 
     elif(invoice.query_count !=0):
-        period = f"{invoice.neural_network.title}, {invoice.query_count} запросов."
-
+        descr = f"{invoice.neural_network.title}, {invoice.query_count} запросов."
             
-    period+=f"Сумма: {sum_str}  руб."
+    descr+=f"Сумма: {sum_str}  руб."
 
-    return render(request, "home/payment_confirm.html", {
+    
+    Configuration.account_id = os.getenv("YOO_KASSA_ID")
+    Configuration.secret_key = os.getenv("YOO_KASSA_KEY")
 
-        **SERVER_DATA,
-
-        "user": {
-            "name": user.name,
-            "login": user.login,
-            "id": user.pk,
-            "telegram_id": user.telegram_id,
+    payment = Payment.create({
+        "amount": {
+            "value": invoice.sum,
+            "currency": "RUB"
         },
-        "period": period,
-        "sum":sum,
-        "hash":hash,
-        "robokassa_login": robokassa_login, "invoice": invoice.pk, "description_text": invoice.title, "description": urllib.parse.quote(invoice.title), "result_url":f"{os.getenv('SITE_URL')}/invoices/payment_result/", "success_url":f"{os.getenv('SITE_URL')}/invoices/payment_success/", "fail_url":f"{os.getenv('SITE_URL')}/invoices/payment_fail/", "invoice_id": invoice.pk
+        "confirmation": {
+            "type": "redirect",
+            "return_url": "http://interweb.agency/payment_success"
+        },
+        "capture": True,
+        "description": descr,
+        "test": True,
+        "metadata": {"invoice_id": invoice.pk}
 
-    })
+        }, uuid.uuid4())
 
+    assert payment.confirmation is not None
+    return redirect(payment.confirmation.confirmation_url)
+
+
+def yookassa(request:HttpRequest):
+
+    conlog(request.body)
+
+    return HttpResponse("OK", 200)
 
 
 #ResultURL предназначен для получения Вашей системой оповещения об успешном платеже в автоматическом режиме
