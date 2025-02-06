@@ -211,7 +211,8 @@ def yookassa(request:HttpRequest):
     from home.telegram_bot import telegram_bot
     data = json.loads( request.body.decode('utf-8') )
 
-    invoice_id = data.get("metadata").get('invoice_id', None)
+    invoice_id = data['object']['metadata']['invoice_id']
+    assert invoice_id is not None
 
     conlog("invoice_id", invoice_id)
 
