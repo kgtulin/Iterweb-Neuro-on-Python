@@ -227,7 +227,8 @@ async def make_tariffs_handlers(bot: Application):
                         assert payment.id is not None
 
                         invoice.payment_id = payment.id
-                        invoice.save()
+
+                        await sync_to_async(invoice.save)()
 
                         keyboard = [[
                             InlineKeyboardButton("Оплатить", url=payment.confirmation.confirmation_url)
