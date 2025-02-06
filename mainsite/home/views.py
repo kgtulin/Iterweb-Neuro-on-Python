@@ -32,6 +32,8 @@ from mainsite.settings import SERVER_DATA
 from yookassa import Configuration, Payment
 import uuid
 
+from django.views.decorators.csrf import csrf_exempt
+
 async def get_active_subscriptions(user: User) -> List[str]:
 
     result = []
@@ -177,7 +179,7 @@ def payment_create(request:HttpRequest):
     elif(invoice.query_count !=0):
         descr = f"{invoice.neural_network.title}, {invoice.query_count} запросов."
             
-    descr+=f"Сумма: {sum_str}  руб."
+    descr+=f" Сумма: {sum_str}  руб."
 
     
     Configuration.account_id = os.getenv("YOO_KASSA_ID")
@@ -203,6 +205,7 @@ def payment_create(request:HttpRequest):
     return redirect(payment.confirmation.confirmation_url)
 
 
+@csrf_exempt
 def yookassa(request:HttpRequest):
 
     conlog(request.body)
