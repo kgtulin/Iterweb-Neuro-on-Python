@@ -211,7 +211,6 @@ def create_yk_payment(invoice, descr):
         },
         "capture": True,
         "description": descr,
-        "test": True,
         "metadata": {"invoice_id": invoice.pk}
 
         }, uuid.uuid4())
