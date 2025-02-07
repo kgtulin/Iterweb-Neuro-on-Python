@@ -1,11 +1,7 @@
 
 import logging
 
-from home.tools import conlog
-
 logger = logging.getLogger(__name__)  # Получаем логгер для текущего модуля
-
-conlog("_name_1", __name__)
 
 class ExceptionLoggingMiddleware:
     """

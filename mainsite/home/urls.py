@@ -5,7 +5,6 @@ from home import views
 from home import telegram_bot
 from django.conf.urls.static import static
 
-from home.tools import conlog
 from mainsite.settings import DEBUG, STATIC_ROOT, STATIC_URL
 
 

@@ -6,13 +6,13 @@ import os
 import re
 
 from asgiref.sync import async_to_sync, sync_to_async
-from django.http import HttpRequest, JsonResponse
+from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 from home.billing import (check_subscription, check_user_from_id, create_invoice,
                           create_user_from_id, create_yk_payment, get_invoice_description, get_subscriptions_periods,
                           get_user_from_id, make_tariff_title)
 from home.model import NeuralNetwork, Tariff, User
-from home.tools import conlog, fmt_num
+from home.tools import fmt_num
 from telegram import (CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message,
                       Update)
 from telegram.ext import (Application, ApplicationBuilder,
@@ -24,8 +24,6 @@ from home.chat_gpt import makeChatGPTBot, chat_gpt_reply_message
 # Настройка логгера
 logger = logging.getLogger("django")  # Получаем логгер для текущего модуля
 
-
-conlog("_name_2", __name__)
 
 async def error_handler(update: object, context: ContextTypes.DEFAULT_TYPE) -> None:
     """
@@ -89,10 +87,7 @@ def get_neural_networks_keyboard(mode):
 
         if mode=="select":
             keyboards.append([InlineKeyboardButton(network.title, callback_data="select_network_"+str(network.pk))])
-            conlog("keyboard: select_network_"+str(network.pk))
-            
         elif not network.free :
-            conlog("keyboard: payment_network_"+str(network.pk))
             keyboards.append([InlineKeyboardButton(network.title, callback_data="payment_network_"+str(network.pk))])
 
 
@@ -128,8 +123,6 @@ async def make_payment_neural_networks_handlers(bot: Application):
         def create_handler(network):
             async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
-                conlog("payment_hadler")
-
                 query = update.callback_query
 
                 if query:
@@ -157,8 +150,6 @@ async def make_select_neural_networks_handlers(bot: Application):
     for network in networks:
     
         hander_data="select_network_"+str(network.pk)
-
-        conlog("Select Handler: "+hander_data)
 
         def create_handler(network):
             async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -202,8 +193,6 @@ async def make_tariffs_handlers(bot: Application):
 
         for tariff in tariffs:
             hander_data="tariff_"+str(tariff.pk)
-
-            conlog("Tariff Handler: "+hander_data)
 
             def create_handler(network:NeuralNetwork, tariff:Tariff):
                 async def handler(update: Update, context: ContextTypes.DEFAULT_TYPE):
@@ -269,8 +258,6 @@ async def on_select_network(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def on_subscription(update: Update, context: ContextTypes.DEFAULT_TYPE):
-
-    conlog("*** sbuscription ***")
     query = update.callback_query
     if query:
         await query.answer()
@@ -324,17 +311,16 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 
-async def default_hander(update: Update, context: ContextTypes.DEFAULT_TYPE):    
+#async def default_hander(update: Update, context: ContextTypes.DEFAULT_TYPE):    
+#
+#    query = update.callback_query
+#    if query:
+#        await query.answer()
+#        
+#        if not update.effective_user: return
 
-    query = update.callback_query
-    if query:
-        await query.answer()
-        
-        if not update.effective_user: return
-
-        await context.bot.send_message(update.effective_user.id, str(query.data)+str(datetime.datetime.now()))
-        await asyncio.sleep(1)
-        conlog("****", query.data, "****")
+#        await context.bot.send_message(update.effective_user.id, str(query.data)+str(datetime.datetime.now()))
+#        await asyncio.sleep(1)
         
 
 
@@ -393,9 +379,6 @@ async def init_telegram_bot():
     # Устанавливаем webhook
     webhook_url = f"{os.getenv("APP_URL")}/bot/{os.getenv("TELEGRAM_TOKEN")}"
     await telegram_bot.bot.set_webhook(webhook_url)    
-    
-
-    conlog("*********************init_telegram_bot**************************")
 
 
 
@@ -417,7 +400,7 @@ async def telegram_webhook(request: HttpRequest):
                 return JsonResponse({"status": "ok"})
 
         except Exception as e:
-            conlog(f"Ошибка обработки Webhook: {e}")
+            return HttpResponse("ERROR", 500)
 
         return JsonResponse({"status": "ok"})
      

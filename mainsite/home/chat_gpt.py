@@ -16,8 +16,6 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 
 from collections import namedtuple
 
-from home.tools import conlog
-
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
 
