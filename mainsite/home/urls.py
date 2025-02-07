@@ -15,7 +15,6 @@ urlpatterns = [
     path("oauth", views.o_auth, name='o_auth'),
     path("payment_from_site", views.payment_from_site, name="payment_from_site"),
     path("payment_create", views.payment_create, name="payment_confirm"),
-    path("payment_result", views.payment_result, name="payment_result"),
     path("payment_success", views.payment_success, name="payment_success"),
     path("payment_fail", views.payment_fail, name="payment_fail"),
     path("chatgpt_message", views.chatgpt_message, name="chatgpt_message"),

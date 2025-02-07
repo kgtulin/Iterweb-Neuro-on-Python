@@ -196,32 +196,6 @@ def yookassa(request:HttpRequest):
 
     return HttpResponse("ERROR", 500)
 
-
-#ResultURL предназначен для получения Вашей системой оповещения об успешном платеже в автоматическом режиме
-def payment_result(request:HttpRequest) -> HttpResponse:
-
-    from home.telegram_bot import telegram_bot
-    
-    invoice:Invoice = Invoice.objects.get(pk=request.GET.get("InvId"))
-    user = invoice.user
-    
-
-    if invoice.sum != int(request.GET.get("OutSum") or 0):
-        conlog("Error sign");
-        return JsonResponse('Unknown error', status=500)
-
-
-    if not check_sign((request.GET.get("OutSum") or ""), invoice.pk, (os.getenv("ROBOKASSA_PASSWORD2") or ""), (request.GET.get("SignatureValue") or "")):
-        conlog("Error sign");
-        return JsonResponse('Unknown error', status=500)
-
-    async_to_sync(post_invoice)(invoice.pk)
-    
-    async_to_sync(telegram_bot.bot.send_message)(user.telegram_id, "Подписка на "+invoice.title+ " оплачена!")
-
-    return HttpResponse(f"OK{invoice.pk}", 200)
-
-
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.
 async def payment_success(request:HttpRequest) -> HttpResponse:
 

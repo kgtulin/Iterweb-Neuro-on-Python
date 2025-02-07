@@ -68,8 +68,13 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     "home.ngrok_middleware.NgrokHeaderMiddleware",
-    "home.error_middleware.ExceptionLoggingMiddleware",
+    
+    #"home.error_middleware.ExceptionLoggingMiddleware",
 ]
+
+if not DEBUG:
+    MIDDLEWARE.append("home.error_middleware.ExceptionLoggingMiddleware"
+                      )
 
 ROOT_URLCONF = 'mainsite.urls'
 
