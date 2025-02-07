@@ -220,7 +220,8 @@ def create_yk_payment(invoice, descr):
 
         "receipt": {
               "customer": {
-                "full_name": user.name,
+                "full_name": "Тулин Константин Георгиевич",
+                "phone": "+79047761355",
               }
         },
 
