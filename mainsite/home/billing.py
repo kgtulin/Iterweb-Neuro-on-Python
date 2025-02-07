@@ -230,9 +230,9 @@ def create_yk_payment(invoice, descr):
                   "value": invoice.sum,
                   "currency": "RUB"
                 },
-                #"vat_code": 1,
-                #"payment_mode": "full_prepayment",
-                #"payment_subject": "service"
+                "vat_code": 1,
+                "payment_mode": "full_prepayment",
+                "payment_subject": "service"
               }]
         },
 
