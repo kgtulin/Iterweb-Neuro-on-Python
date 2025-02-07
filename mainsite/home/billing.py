@@ -7,7 +7,7 @@ from asgiref.sync import async_to_sync, sync_to_async
 from dateutil.relativedelta import relativedelta
 from django.db import transaction
 from home.model import Invoice, NeuralNetwork, Subscription, Tariff, User
-from home.tools import fmt_num
+from home.tools import conlog, fmt_num
 
 from yookassa import Configuration, Payment
 
@@ -199,6 +199,8 @@ def create_yk_payment(invoice, descr):
 
     Configuration.account_id = os.getenv("YOO_KASSA_ID")
     Configuration.secret_key = os.getenv("YOO_KASSA_KEY")
+
+    conlog(os.getenv("YOO_KASSA_ID"), os.getenv("YOO_KASSA_KEY"))
 
     payment = Payment.create({
         "amount": {
