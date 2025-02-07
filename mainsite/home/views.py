@@ -167,6 +167,8 @@ def payment_create(request:HttpRequest):
     invoice.payment_id = payment.id
     invoice.save()
 
+    conlog("payment_id_out: "+invoice.payment_id)
+
     return redirect(payment.confirmation.confirmation_url)
 
 
@@ -175,17 +177,17 @@ def yookassa(request:HttpRequest):
 
     from home.telegram_bot import telegram_bot
     data = json.loads( request.body.decode('utf-8') )
+    
+    conlog(data)
 
     invoice_id = data['object']['metadata']['invoice_id']
     payment_id = data['object']["id"]
 
-    conlog("payment_id_in: "+payment_id)
+    conlog("payment_id_in: "+payment_id)    
 
-    assert invoice_id is not None
+    invoice = Invoice.objects.get(pk=invoice_id)    
 
-    invoice = Invoice.objects.get(pk=invoice_id)
-
-    assert invoice.payment_id == payment_id
+    assert invoice.payment_id == payment_id    
 
     if data['object']["status"] == "succeeded":
 

@@ -200,8 +200,6 @@ def create_yk_payment(invoice, descr):
     Configuration.account_id = os.getenv("YOO_KASSA_ID")
     Configuration.secret_key = os.getenv("YOO_KASSA_KEY")
 
-    conlog(os.getenv("YOO_KASSA_ID"), os.getenv("YOO_KASSA_KEY"))
-
     user = invoice.user
     assert user is not None
 
