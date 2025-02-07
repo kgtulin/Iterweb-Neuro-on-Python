@@ -72,8 +72,8 @@ MIDDLEWARE = [
     #"home.error_middleware.ExceptionLoggingMiddleware",
 ]
 
-#if not DEBUG:
-#    MIDDLEWARE.append("home.error_middleware.ExceptionLoggingMiddleware")
+if not DEBUG:
+    MIDDLEWARE.append("home.error_middleware.ExceptionLoggingMiddleware")
 
 ROOT_URLCONF = 'mainsite.urls'
 

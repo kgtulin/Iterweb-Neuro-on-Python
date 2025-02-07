@@ -202,6 +202,9 @@ def create_yk_payment(invoice, descr):
 
     conlog(os.getenv("YOO_KASSA_ID"), os.getenv("YOO_KASSA_KEY"))
 
+    user = invoice.user
+    assert user is not None
+
     payment = Payment.create({
         "amount": {
             "value": invoice.sum,
@@ -213,7 +216,13 @@ def create_yk_payment(invoice, descr):
         },
         "capture": True,
         "description": descr,
-        "metadata": {"invoice_id": invoice.pk}
+        "metadata": {"invoice_id": invoice.pk},
+
+      "reciept": {
+              "customer": {
+                "full_name": user.name,
+              }
+        },
 
         }, uuid.uuid4())
     

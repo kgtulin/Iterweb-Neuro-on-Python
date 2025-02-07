@@ -196,6 +196,7 @@ def yookassa(request:HttpRequest):
 
     return HttpResponse("ERROR", 500)
 
+
 #Адрес страницы, на которую будет направлен покупатель в случае успешной оплаты.
 async def payment_success(request:HttpRequest) -> HttpResponse:
 
