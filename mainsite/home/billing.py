@@ -205,7 +205,7 @@ def create_yk_payment(invoice, descr):
     user = invoice.user
     assert user is not None
 
-    payment = Payment.create({
+    payment_info = {
         "amount": {
             "value": invoice.sum,
             "currency": "RUB"
@@ -222,10 +222,23 @@ def create_yk_payment(invoice, descr):
               "customer": {
                 "full_name": "Тулин Константин Георгиевич",
                 "phone": "+79047761355",
-              }
+              },
+              "items": [{
+                "description": descr,
+                "quantity": "1.00",
+                "amount": {
+                  "value": invoice.sum,
+                  "currency": "RUB"
+                },
+                #"vat_code": 1,
+                #"payment_mode": "full_prepayment",
+                #"payment_subject": "service"
+              }]
         },
 
-        }, uuid.uuid4())
+        }
+
+    payment = Payment.create(payment_info, uuid.uuid4())
     
     return payment
 
