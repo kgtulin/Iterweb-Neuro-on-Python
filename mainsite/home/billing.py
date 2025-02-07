@@ -218,7 +218,7 @@ def create_yk_payment(invoice, descr):
         "description": descr,
         "metadata": {"invoice_id": invoice.pk},
 
-      "reciept": {
+        "receipt": {
               "customer": {
                 "full_name": user.name,
               }
