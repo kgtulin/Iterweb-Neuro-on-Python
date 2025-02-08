@@ -199,6 +199,7 @@ async def payment_success(request:HttpRequest) -> HttpResponse:
 
     return render(request, "home/payment_success.html", {
 
+        "paid": invoice.paid,
         "server_data": {**SERVER_DATA},
         "header": "Успешная оплата",
         "subscription": invoice.title
