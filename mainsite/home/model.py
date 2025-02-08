@@ -168,7 +168,10 @@ class ChatGPTDialogMessage(models.Model):
     dialog = models.ForeignKey("ChatGPTDialog", on_delete=models.CASCADE, related_name="messages")
 
     def __str__(self) -> str:
-        return self.question[0:100]+"..."
+        user = self.dialog.user
+        assert user is not None
+
+        return self.question[0:100]+"..."+"  -  " + user.name + " ("+user.login+")"
 
 
 class ChatGPTDialog(models.Model):
