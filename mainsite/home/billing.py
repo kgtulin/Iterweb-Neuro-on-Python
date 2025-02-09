@@ -57,6 +57,7 @@ def create_invoice(user:User, tariff:Tariff) -> Invoice:
     invoice.day_count=tariff.day_count
     invoice.month_count=tariff.month_count
     invoice.query_count=tariff.query_count
+    invoice.payment_date = datetime.now()
     invoice.paid=False
     invoice.neural_network=tariff.neural_network
     invoice.user=user

@@ -135,7 +135,9 @@ class Invoice(models.Model):
     day_count = models.IntegerField(default=0)
     month_count = models.IntegerField(default=0)
     query_count = models.IntegerField(default=0)
-    payment_date = models.DateTimeField(auto_now=False, auto_now_add=True)
+
+    payment_date = models.DateTimeField(auto_now=False, auto_now_add=False)
+
     paid = models.BooleanField(default=False)
 
     neural_network = models.ForeignKey(
