@@ -39,13 +39,6 @@ def render_markdown(text):
     md.options['highlight'] = highlight_code
     result_html =  md.render(text)
 
-    # HTML для включения MathJax
-    mathjax_script = """
-    <script type="text/javascript" id="MathJax-script" async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
-    """
-
     stylesheet = get_pygments_stylesheet('colorful')
 
-    return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
+    return f"<style>{stylesheet}</style>\n{result_html}"
