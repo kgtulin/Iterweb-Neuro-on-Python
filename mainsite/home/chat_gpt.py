@@ -111,8 +111,6 @@ def prepare_query_to_chatgpt(userId:int): # -> list[ChatGPTMessage]:
         if len(answer) :
             result.append({"role":"assistant", "content": answer})
 
-    result.append({"role":"system", "content": "Ответь в формате Markdown"})
-
     return result
 
 
