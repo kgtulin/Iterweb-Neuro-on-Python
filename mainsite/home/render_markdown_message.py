@@ -16,4 +16,4 @@ def render_markdown(text):
     css_string = formatter.get_style_defs('.highlight')
 
     # Вывод преобразованного HTML
-    print(f"{html}<style>{css_string}</style>")
+    return f"{html}<style>{css_string}</style>"
