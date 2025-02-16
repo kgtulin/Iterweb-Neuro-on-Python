@@ -121,8 +121,6 @@ class Subscription(models.Model):
         return title
     
 
-
-
 class Invoice(models.Model):
 
     class Meta:
