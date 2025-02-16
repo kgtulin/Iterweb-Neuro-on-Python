@@ -16,6 +16,8 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 
 from collections import namedtuple
 
+from markdown2 import markdown
+
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
 
@@ -164,7 +166,9 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
 
     try:
         #for part in parts:
-        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
+        
+        async_to_sync(telegram_msg.edit_text)(markdown(full_text), parse_mode='MarkdownV2')
+
         #async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
 
         #async_to_sync(context.bot.send_message)(user.telegram_id, text=full_text, parse_mode='Markdown')
