@@ -163,8 +163,8 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
-        async_to_sync(telegram_msg.edit_text)(full_text)
         async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть форматированный ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
+        async_to_sync(telegram_msg.edit_text)(full_text)        
         raise e
 
 
