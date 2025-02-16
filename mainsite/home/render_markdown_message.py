@@ -1,4 +1,3 @@
-import re
 from markdown_it import MarkdownIt
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
@@ -28,20 +27,6 @@ def escape_html(text):
     import html
     return html.escape(text)
 
-
-# Функция для рендеринга математических формул
-def render_math(text):
-    """
-    Заменяет математические выражения в Markdown на MathJax-совместимые.
-    """
-    # Блоковые формулы ($$...$$)
-    text = re.sub(r'\$\$(.*?)\$\$', r'<div class="math">\\[\1\\]</div>', text, flags=re.DOTALL)
-    
-    # Встроенные формулы ($...$)
-    text = re.sub(r'(?<!\\)\$(.+?)\$', r'\\(\1\\)', text)
-
-    return text
-
 # Получение CSS стилей для выбранной темы
 def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
@@ -56,20 +41,24 @@ def render_markdown(text):
 
     stylesheet = get_pygments_stylesheet('colorful')
 
- # Обрабатываем формулы
-    result_html = render_math(result_html)
 
-    # Добавляем стили для подсветки кода
-    stylesheet = get_pygments_stylesheet('colorful')
-
-    # Добавляем MathJax для рендеринга формул
+    # Оборачиваем в MathJax
     mathjax_script = """
-    <script type="text/javascript" async
-      src="https://polyfill.io/v3/polyfill.min.js?features=es6">
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [['$', '$'], ['\\(', '\\)']]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
     </script>
-    <script type="text/javascript" async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
     </script>
     """
 
     return f"<style>{stylesheet}</style>\n{result_html}\n{mathjax_script}"
+
+    #return f"<style>{stylesheet}</style>\n{result_html}"

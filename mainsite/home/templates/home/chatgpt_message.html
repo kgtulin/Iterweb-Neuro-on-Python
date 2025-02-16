@@ -1,10 +1,26 @@
 {%extends "home/main_layout.html" %}
 
-{% load static %}
+{% load static %}  
 
 {% block title %}Сообщение от ChatGPT{% endblock %}
 
 {% block content %} 
+
+<script>
+    MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script type="text/javascript" id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
+
 <div class="main_page">
     <div class="block">
         <div class="block_header">Сообщение от ChatGPT</div>
