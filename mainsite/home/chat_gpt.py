@@ -146,7 +146,8 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     try:
         completion = client.chat.completions.create(
             model = user.current_neural_network.name,
-            messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id))
+            messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id),
+            max_tokens=1000)
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
@@ -162,11 +163,12 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
-        async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
+        async_to_sync(telegram_msg.edit_text)(full_text)
+        async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть форматированный ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
         raise e
 
 
-    async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
+    async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть форматированный ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
 
 
 #Регистрирует сообщение от OpenAI в диалоге
