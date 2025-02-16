@@ -1,7 +1,6 @@
 from ast import Raise
 import math
 import os
-import re
 from typing import List
 
 from httpx import get
@@ -131,13 +130,6 @@ def split_text(text, limit=4096):
     return parts
 
 
-def escape_markdown_v2(text):
-    # Список символов, которые нужно экранировать в MarkdownV2
-    special_characters = r'[_*[\]()~`>#+\-=|{}.!]'
-    
-    # Функция, которая добавляет обратный слэш перед спецсимволами
-    return re.sub(special_characters, r'\\\g<0>', text)
-
 @sync_to_async
 def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -161,23 +153,12 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
 
     full_text = completion.choices[0].message.content or ""
 
-    #for chunk in stream:
-    #    if chunk.choices[0].delta.content is not None:
-    #        full_text+=chunk.choices[0].delta.content
     if full_text is not None:
         async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
-
-    #parts = split_text(full_text, 4096)
-
     try:
-        #for part in parts:
+        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
         
-        async_to_sync(telegram_msg.edit_text)(escape_markdown_v2(full_text), parse_mode='MarkdownV2')
-
-        #async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
-
-        #async_to_sync(context.bot.send_message)(user.telegram_id, text=full_text, parse_mode='Markdown')
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
         async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
