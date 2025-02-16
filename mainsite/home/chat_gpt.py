@@ -103,6 +103,8 @@ def prepare_query_to_chatgpt(userId:int): # -> list[ChatGPTMessage]:
     #//Формируем массив сообщений на основе истории из диалога
     result = []
 
+    result.append({"role":"system", "content":"Дай ответ в формате Markdown"})
+
     for item in dialog.messages.all():
 
         result.append({"role":"user", "content": item.question})
@@ -157,8 +159,8 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
     try:
-        async_to_sync(telegram_msg.edit_text)(full_text)
-
+        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
+        
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
         async_to_sync(context.bot.send_message)(user.telegram_id, text=f"Посмотреть ответ можно по адресу: {os.getenv('APP_URL')}/chatgpt_message?id={message.pk}")
