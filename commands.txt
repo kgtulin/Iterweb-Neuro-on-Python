@@ -1,3 +1,4 @@
 /InterWebNeuro/venv/bin/uvicorn mainsite.asgi:application --host 127.0.0.1 --port 8000 --workers 1
 sudo systemctl restart interweb.uvicorn
 source venv/bin/activate
+sudo chown -R interweb:interweb /InterWebNeuro
