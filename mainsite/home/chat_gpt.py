@@ -146,8 +146,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     try:
         completion = client.chat.completions.create(
             model = user.current_neural_network.name,
-            messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id),
-            max_tokens=500)
+            messages = async_to_sync(prepare_query_to_chatgpt)(update.effective_user.id))
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
