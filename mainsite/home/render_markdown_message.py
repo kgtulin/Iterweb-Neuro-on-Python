@@ -1,13 +1,19 @@
-import markdown2
+import markdown
 from pygments import formatters
+from markdown.extensions.codehilite import CodeHiliteExtension
+from pygments.formatters import HtmlFormatter
+
 
 def render_markdown(text):
     # Преобразование Markdown в HTML с подсветкой синтаксиса
-    html = markdown2.markdown(text, extras=["fenced-code-blocks", "code-friendly", "highlightjs-lang"])
+    html = markdown.markdown(
+        text,
+        extensions=[CodeHiliteExtension(linenums=True, css_class='highlight')]
+    )
 
     # Получение CSS стилей для подсветки
-    formatter = formatters.HtmlFormatter()
-    css_string = formatter.get_style_defs('.codehilite')
+    formatter = HtmlFormatter()
+    css_string = formatter.get_style_defs('.highlight')
 
     # Вывод преобразованного HTML
-    return f"{html}<style>{css_string}</style>"
+    print(f"{html}<style>{css_string}</style>")
