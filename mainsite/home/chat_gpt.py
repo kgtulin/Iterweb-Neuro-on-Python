@@ -160,7 +160,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     parts = split_text(full_text, 4096)
 
     try:
-        full_text =  full_text.replace('_', '\\_').replace('*', '\\*').replace('[', '\\[').replace(']', '\\]').replace('`', '\\`')
+        full_text =  full_text.replace('_', '\\_').replace('*', '\\*').replace('[', '\\[').replace(']', '\\]').replace('(', '\\(').replace(')', '\\)').replace('`', '\\`')
         for part in parts:
             async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='MarkdownV2')
             #async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
