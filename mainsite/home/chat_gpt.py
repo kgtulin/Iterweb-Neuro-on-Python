@@ -66,9 +66,10 @@ def create_new_chatgpt_dialog(userId:int):
     dialog = ChatGPTDialog(user=user)
     dialog.save()
 
-    #Удаляем все старые диалоги
-    for dlg in user.dialogs.all():
-        if dlg!=dialog: dlg.delete()
+    #Оставляем только последние 10 диалогов
+    while user.dialogs.count() > 10:
+        dlg= user.dialogs.first()
+        if dlg is not None: dlg.delete()
 
     return dialog
 
