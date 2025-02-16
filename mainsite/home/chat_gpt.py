@@ -1,6 +1,7 @@
 from ast import Raise
 import math
 import os
+import re
 from typing import List
 
 from httpx import get
@@ -130,6 +131,13 @@ def split_text(text, limit=4096):
     return parts
 
 
+def escape_markdown_v2(text):
+    # Список символов, которые нужно экранировать в MarkdownV2
+    special_characters = r'[_*[\]()~`>#+\-=|{}.!]'
+    
+    # Функция, которая добавляет обратный слэш перед спецсимволами
+    return re.sub(special_characters, r'\\\g<0>', text)
+
 @sync_to_async
 def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -165,7 +173,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     try:
         #for part in parts:
         
-        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
+        async_to_sync(telegram_msg.edit_text)(escape_markdown_v2(full_text), parse_mode='MarkdownV2')
 
         #async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
 
