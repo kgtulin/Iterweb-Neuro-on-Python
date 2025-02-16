@@ -111,7 +111,7 @@ def prepare_query_to_chatgpt(userId:int): # -> list[ChatGPTMessage]:
         if len(answer) :
             result.append({"role":"assistant", "content": answer})
 
-    result.append({"role":"system", "content": "Ответь в формате MarkdownV2"})
+    result.append({"role":"system", "content": "Ответь в формате Markdown"})
 
     return result
 
@@ -167,7 +167,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     try:
         #for part in parts:
         
-        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='MarkdownV2')
+        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
 
         #async_to_sync(context.bot.send_message)(user.telegram_id, text=part, parse_mode='Markdown')
 
