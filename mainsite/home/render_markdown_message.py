@@ -42,4 +42,27 @@ def render_markdown(text):
     stylesheet = get_pygments_stylesheet('colorful')
 
 
-    return f"<style>{stylesheet}</style>\n{result_html}"
+    # Оборачиваем в MathJax
+    mathjax_script = """
+        <script>
+        MathJax = {
+            tex: {
+            inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+            fontCache: 'global'
+            },
+            options: {
+            skipHtmlTags: ["script", "noscript", "style", "textarea", "pre", "code"], // Игнорируем HTML-теги
+            ignoreHtmlClass: ".*"  // Игнорируем все классы элементов, чтобы избежать конфликтов
+            }
+        };
+        </script>
+        <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+        </script>
+        """
+
+    return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
+
+    #return f"<style>{stylesheet}</style>\n{result_html}"
