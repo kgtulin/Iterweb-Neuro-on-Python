@@ -80,8 +80,10 @@ def math_plugin(md):
 
     md.inline.ruler.after("escape", "math_inline", parse_inline_math)
     md.inline.ruler.after("escape", "math_block", parse_math)
-    md.add_render_rule("math_block", math_renderer)
-    md.add_render_rule("math_inline", inline_math_renderer)  # Вызов inline рендерера
+
+    md.renderer.rules["math_block"] = math_renderer
+    md.renderer.rules["math_inline"] = inline_math_renderer
+
 
 def render_markdown(text):
     """Рендеринг Markdown с MathJax и Pygments."""
