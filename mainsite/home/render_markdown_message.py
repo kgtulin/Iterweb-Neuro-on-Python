@@ -96,7 +96,7 @@ def render_markdown(text):
 
     md.options['highlight'] = highlight_code
     result_html = md.render(text)
- 
+
     stylesheet = get_pygments_stylesheet('colorful')
     mathjax_script = """
     <script>
