@@ -62,18 +62,24 @@ def latex_plugin(md):
         if state.src[pos:pos + 2] != '\\[':
             return False
 
-        match = state.src.find('\\]', pos + 2)
-        if match == -1:
+        nextLine = startLine
+        while nextLine < endLine:
+            nextLine += 1
+            line_pos = state.bMarks[nextLine] + state.tShift[nextLine]
+            if state.src[line_pos:line_pos + 2] == '\\]':
+                break
+
+        if nextLine == endLine:
             return False
 
         if silent:
             return True
 
-        state.line = startLine + 1
+        state.line = nextLine + 1
 
         token = state.push('latex_block', 'math', 0)
         token.block = True
-        token.content = state.src[pos + 2:match].strip()
+        token.content = state.src[pos + 2:state.bMarks[nextLine]].strip()
         token.map = [startLine, state.line]
 
         return True
