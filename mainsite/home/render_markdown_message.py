@@ -62,26 +62,32 @@ def latex_plugin(md):
         if state.src[pos:pos + 2] != '\\[':
             return False
 
-        match = state.src.find('\\]', pos + 2)
-        if match == -1:
+        nextLine = startLine
+        while nextLine < endLine:
+            nextLine += 1
+            line_pos = state.bMarks[nextLine] + state.tShift[nextLine]
+            if state.src[line_pos:line_pos + 2] == '\\]':
+                break
+
+        if nextLine == endLine:
             return False
 
         if silent:
             return True
 
-        state.line = startLine + 1
+        state.line = nextLine + 1
 
         token = state.push('latex_block', 'math', 0)
         token.block = True
-        token.content = state.src[pos + 2:match].strip()
+        token.content = state.src[pos + 2:state.bMarks[nextLine]].strip()
         token.map = [startLine, state.line]
 
         return True
 
     md.inline.ruler.after('escape', 'latex_inline', inline_latex)
     md.block.ruler.before('fence', 'latex_block', block_latex)
-    md.add_render_rule('latex_inline', lambda tokens, idx, options, env: f'\\({tokens[idx].content}\\)')
-    md.add_render_rule('latex_block', lambda tokens, idx, options, env: f'<div class="latex-block">\\[{tokens[idx].content}\\]</div>')
+    md.renderer.rules['latex_inline'] = lambda tokens, idx, options, env, slf: f'\\({tokens[idx].content}\\)'
+    md.renderer.rules['latex_block'] = lambda tokens, idx, options, env, slf: f'<div class="latex-block">\\[{tokens[idx].content}\\]</div>'
 
 # Функция для рендеринга markdown
 def render_markdown(text):
