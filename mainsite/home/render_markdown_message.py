@@ -4,6 +4,7 @@ from pygments import highlight
 from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
 from pygments.util import ClassNotFound
+import re
 
 # Функция для подсветки синтаксиса
 def highlight_code(code, lang, *args, **kwargs):
@@ -34,7 +35,6 @@ def escape_html(text):
 
 def escape_underscores(text):
     """Экранирование символа '_' в формулах."""
-    import re
     # Экранирование символа '_' только в блоках [] и ()
     return re.sub(r'(\$.*?\$|\\\(.*?\\\)|\\\[.*?\\\])', lambda m: m.group(0).replace('_', '\\_'), text)
 
@@ -45,6 +45,9 @@ def get_pygments_stylesheet(style_name='default'):
 
 # Функция для рендеринга markdown
 def render_markdown(text):
+    # Экранируем символы подчеркивания в LaTeX формулах
+    text = escape_underscores(text)
+    
     # Настраиваем парсер Markdown
     md = MarkdownIt()
 
