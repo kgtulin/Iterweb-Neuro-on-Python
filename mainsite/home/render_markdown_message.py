@@ -35,8 +35,13 @@ def escape_html(text):
 
 def escape_underscores(text):
     """Экранирование символа '_' в формулах."""
-    # Экранирование символа '_' только в блоках [] и ()
-    return re.sub(r'(\$.*?\$|\\\(.*?\\\)|\\\[.*?\\\])', lambda m: m.group(0).replace('_', '\\_'), text)
+    # Экранирование символа '_' в блоках $
+    text = re.sub(r'(\$.*?\$)', lambda m: m.group(0).replace('_', '\\_'), text)
+    # Экранирование символа '_' в блоках \(
+    text = re.sub(r'(\\\(.*?\\\))', lambda m: m.group(0).replace('_', '\\_'), text)
+    # Экранирование символа '_' в блоках \[
+    text = re.sub(r'(\\\[.*?\\\])', lambda m: m.group(0).replace('_', '\\_'), text)
+    return text
 
 # Получение CSS стилей для выбранной темы
 def get_pygments_stylesheet(style_name='default'):
