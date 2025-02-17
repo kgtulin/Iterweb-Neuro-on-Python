@@ -28,10 +28,10 @@ def get_pygments_stylesheet(style_name='default'):
     return formatter.get_style_defs('.hljs')
 
 def math_renderer(tokens, idx, options, env):
-    """Рендерер для токена 'math_block'."""
-    token = tokens[idx]
-    content = token.content.strip()
-    return f'<p>\\[{content}\\]</p>'
+    """Рендерер для блочных формул"""
+    content = tokens[idx].content.strip()
+    return f'<div>\\[{content}\\]</div>'  # MathJax требует \[...\] в <div>
+
 
 
 def math_plugin(md):
@@ -53,7 +53,11 @@ def math_plugin(md):
     md.renderer.rules["math_block"] = math_renderer  # Исправленная привязка рендерера
 
 
-    
+def inline_math_renderer(tokens, idx, options, env):
+    content = tokens[idx].content.strip()
+    return f'${content}$'
+
+
 def render_markdown(text):
     md = MarkdownIt("commonmark")
     md.options['highlight'] = highlight_code
@@ -69,6 +73,14 @@ def render_markdown(text):
                 tex: {{ inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] }},
                 svg: {{ fontCache: 'global' }}
             }};
+            
+            document.addEventListener("DOMContentLoaded", () => {{
+                if (window.MathJax) {{
+                    MathJax.typesetPromise();
+                }}
+            }});
+
+
         </script>
         <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
         {result_html}
