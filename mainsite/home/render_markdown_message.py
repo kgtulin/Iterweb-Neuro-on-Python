@@ -42,49 +42,6 @@ def render_markdown(text):
     # Настраиваем парсер Markdown
     md = MarkdownIt()
 
-    def latex_block_plugin(md):
-        def latex_block(state, startLine, endLine, silent):
-            pos = state.bMarks[startLine] + state.tShift[startLine]
-            max_pos = state.eMarks[startLine]
-
-            if state.src[pos:pos + 3] != '```':
-                return False
-
-            pos += 3
-            if state.src[pos:pos + 5] != 'latex':
-                return False
-
-            pos += 5
-            if silent:
-                return True
-
-            # Match end of block
-            nextLine = startLine
-            while nextLine < endLine:
-                nextLine += 1
-                if state.src[state.bMarks[nextLine]:state.eMarks[nextLine]].strip() == '```':
-                    break
-
-            state.line = nextLine + 1
-
-            token = state.push('latex_block', 'math', 0)
-            token.block = True
-            token.content = state.getLines(startLine + 1, nextLine, 0, True)
-            token.map = [startLine, state.line]
-
-            return True
-
-        md.block.ruler.before('fence', 'latex_block', latex_block)
-
-    def latex_block_renderer(tokens, idx, options, env):
-        token = tokens[idx]
-        return f'<div class="latex-block">$$ {token.content.strip()} $$</div>'
-
-    md.use(latex_block_plugin)
-    
-    md.add_render_rule('latex_block', latex_block_renderer)
-
-    md.options['highlight'] = highlight_code
     result_html = md.render(text)
 
     stylesheet = get_pygments_stylesheet('colorful')
