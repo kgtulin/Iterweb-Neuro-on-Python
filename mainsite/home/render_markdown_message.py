@@ -25,34 +25,7 @@ def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
-def render_markdown(text):
-    # Создаём экземпляр MarkdownIt
-    md = MarkdownIt("commonmark")
-    md.options['highlight'] = highlight_code
-    
-    # Обработка LaTeX с MathJax
-    md.use(math_plugin)
-
-    # Генерируем HTML
-    result_html = md.render(text)
-    stylesheet = get_pygments_stylesheet('colorful')
-
-    # Вставка MathJax и стили
-    html_output = f"""
-        <style>{stylesheet}</style>
-        <script type="text/javascript">
-            MathJax = {{
-                tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }},
-                svg: {{ fontCache: 'global' }}
-            }};
-        </script>
-        <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-        {result_html}
-    """
-
-    return html_output
-
-def math_renderer(tokens, idx, options, env):
+def math_renderer(tokens, idx, options, env, slf):
     """Рендерер для токена 'math_block'."""
     content = tokens[idx].content
     return f'<p><script type="math/tex">{content}</script></p>'
@@ -74,3 +47,32 @@ def math_plugin(md):
 
     md.inline.ruler.after('escape', 'math', parse_math)
     md.add_render_rule('math_block', math_renderer)
+
+def render_markdown(text):
+    # Создаём экземпляр MarkdownIt
+    md = MarkdownIt("commonmark")
+    md.options['highlight'] = highlight_code
+    
+    # Обработка LaTeX с MathJax
+    math_plugin(md)
+
+    # Генерируем HTML
+    result_html = md.render(text)
+    stylesheet = get_pygments_stylesheet('colorful')
+
+    # Вставка MathJax и стили
+    html_output = f"""
+        <style>{stylesheet}</style>
+        <script type="text/javascript">
+            MathJax = {{
+                tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }},
+                svg: {{ fontCache: 'global' }}
+            }};
+        </script>
+        <script type="text/javascript" id="MathJax-script" async 
+            src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+        </script>
+        {result_html}
+    """
+
+    return html_output
