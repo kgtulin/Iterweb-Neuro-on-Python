@@ -105,13 +105,6 @@ def render_markdown(text):
             }};
         </script>
         <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {{
-                if (window.MathJax) {{
-                    MathJax.typesetPromise();
-                }}
-            }});
-        </script>
         {result_html}
     """
 
