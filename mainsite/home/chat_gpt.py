@@ -158,10 +158,10 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     full_text = completion.choices[0].message.content or ""
 
     if full_text is not None:
-        async_to_sync(registry_answer_from_chatgpt)(validate_markdown(full_text), user.telegram_id)
+        async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
     try:
-        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
+        async_to_sync(telegram_msg.edit_text)(validate_markdown(full_text), parse_mode='Markdown')
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
