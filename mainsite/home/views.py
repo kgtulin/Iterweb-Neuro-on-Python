@@ -1,6 +1,7 @@
 import asyncio
 import hashlib
 import hmac
+import html
 from importlib import metadata
 import json
 import os
@@ -229,7 +230,7 @@ def chatgpt_message(request:HttpRequest) -> HttpResponse:
 
     return render(request, 'home/chatgpt_message.html', {
         "server_data": {**SERVER_DATA},
-        "question": message.question,
+        "question": html.escape(message.question),
         "answer": render_markdown(message.answer)
     }) 
 
