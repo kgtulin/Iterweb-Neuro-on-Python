@@ -1,5 +1,5 @@
 from markdown_it import MarkdownIt
-
+from markdown_it.token import Token
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
@@ -9,7 +9,7 @@ from pygments.util import ClassNotFound
 def highlight_code(code, lang, *args, **kwargs):
     if lang == 'latex':
         # Обработка блоков LaTeX
-        return f'<pre class="hljs"><code>{code}</code></pre>'
+        return f'$$ {code} $$'
     
     try:
         # Получаем лексер по имени языка
@@ -41,6 +41,45 @@ def get_pygments_stylesheet(style_name='default'):
 def render_markdown(text):
     # Настраиваем парсер Markdown
     md = MarkdownIt()
+
+    def latex_block_plugin(md):
+        def latex_block(state, startLine, endLine, silent):
+            pos = state.bMarks[startLine] + state.tShift[startLine]
+            max_pos = state.eMarks[startLine]
+
+            if state.src[pos:pos + 3] != '```':
+                return False
+
+            pos += 3
+            if state.src[pos:pos + 5] != 'latex':
+                return False
+
+            pos += 5
+            if state.src[pos:pos + 3] != '\n$$' or state.src[state.eMarks[startLine] - 2:state.eMarks[startLine]] != '$$\n':
+                return False
+
+            if silent:
+                return True
+
+            # Match end of block
+            nextLine = startLine
+            while nextLine < endLine:
+                nextLine += 1
+                if state.src[state.bMarks[nextLine]:state.eMarks[nextLine]].strip() == '```':
+                    break
+
+            state.line = nextLine + 1
+
+            token = state.push('latex_block', 'math', 0)
+            token.block = True
+            token.content = state.getLines(startLine + 1, nextLine, 0, True)
+            token.map = [startLine, state.line]
+
+            return True
+
+        md.block.ruler.before('fence', 'latex_block', latex_block)
+
+    md.use(latex_block_plugin)
     md.options['highlight'] = highlight_code
     result_html = md.render(text)
 
