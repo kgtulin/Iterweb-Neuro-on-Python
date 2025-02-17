@@ -52,6 +52,11 @@ def render_markdown(text):
 
     return html_output
 
+def math_renderer(tokens, idx, options, env):
+    """Рендерер для токена 'math_block'."""
+    content = tokens[idx].content
+    return f'<p><script type="math/tex">{content}</script></p>'
+
 def math_plugin(md):
     """ Плагин для обработки LaTeX. """
     def parse_math(state, silent):
@@ -60,11 +65,12 @@ def math_plugin(md):
             end_marker = src.find("$$", 2)
             if end_marker != -1:
                 if not silent:
-                    content = src[2:end_marker]
-                    token = state.push('math_block', 'math', 0)
+                    content = src[2:end_marker].strip()
+                    token = state.push('math_block', '', 0)
                     token.content = content
                 state.pos += end_marker + 2
                 return True
         return False
 
     md.inline.ruler.after('escape', 'math', parse_math)
+    md.add_render_rule('math_block', math_renderer)
