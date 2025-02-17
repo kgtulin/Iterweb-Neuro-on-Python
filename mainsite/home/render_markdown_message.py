@@ -38,7 +38,7 @@ def get_pygments_stylesheet(style_name='default'):
     return formatter.get_style_defs('.hljs')
 
 # Плагин для обработки математических формул
-def latex_plugin(md):
+def latex_plugin(md, self):
     def inline_latex(state, silent):
         pos = state.pos
         if state.src[pos:pos + 2] != '\\(':
