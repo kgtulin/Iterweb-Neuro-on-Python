@@ -27,12 +27,12 @@ def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
-def math_renderer(tokens, idx, options, env):
+def math_renderer(tokens, idx, options, env, self):
     """Рендер блочных формул MathJax."""
     content = tokens[idx].content.strip()
     return f'<div>\\[{content}\\]</div>'  # MathJax требует \[...\] в <div>
 
-def inline_math_renderer(tokens, idx, options, env):
+def inline_math_renderer(tokens, idx, options, env, self):
     """Рендер inline-формул MathJax."""
     content = tokens[idx].content.strip()
     return f'${content}$'
