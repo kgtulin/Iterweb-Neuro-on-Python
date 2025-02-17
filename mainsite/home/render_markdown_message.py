@@ -27,8 +27,10 @@ def get_pygments_stylesheet(style_name='default'):
 
 def math_renderer(tokens, idx, options, env, slf):
     """Рендерер для токена 'math_block'."""
-    content = tokens[idx].content
+    token = tokens[idx]  # Теперь мы явно берём токен из списка
+    content = getattr(token, "content", "").strip()  # Безопасное получение контента
     return f'<p><script type="math/tex">{content}</script></p>'
+
 
 def math_plugin(md):
     """ Плагин для обработки LaTeX. """
