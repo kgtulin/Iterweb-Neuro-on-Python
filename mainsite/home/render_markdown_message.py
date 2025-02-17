@@ -35,12 +35,8 @@ def render_markdown(text):
 
     result_html = md.render(text)
     stylesheet = get_pygments_stylesheet('colorful')
-
-    mathjax_script = """
-    <script type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    """
-
-    return f"<style>{stylesheet}</style>\n{result_html}\n{mathjax_script}\n"
+    
+    return f"<style>{stylesheet}</style>\n{result_html}"
 
 def parse_math(state, silent):
     src = state.src[state.pos:]
