@@ -27,7 +27,7 @@ def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
-def math_renderer(tokens, idx, options, env, slf):
+def math_renderer(tokens, idx, options, env):
     """Рендер блочных формул MathJax."""
     # Временно добавим отладочный вывод
     print(f"Type of tokens: {type(tokens)}")
@@ -41,7 +41,7 @@ def math_renderer(tokens, idx, options, env, slf):
         raise TypeError("tokens не является списком или idx недействителен")
 
 
-def inline_math_renderer(tokens, idx, options, env, slf):
+def inline_math_renderer(tokens, idx, options, env):
     """Рендер inline-формул MathJax."""
     # Аналогично для отладки этой функции
     if isinstance(tokens, list) and isinstance(idx, int) and idx < len(tokens):
