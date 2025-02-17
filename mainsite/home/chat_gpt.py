@@ -16,8 +16,6 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 
 from collections import namedtuple
 
-from home.markdown_validations import validate_markdown
-
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
 
@@ -161,7 +159,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
     try:
-        async_to_sync(telegram_msg.edit_text)(validate_markdown(full_text), parse_mode='Markdown')
+        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
@@ -210,8 +208,6 @@ def continue_with_new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAU
 
     async_to_sync(send_message_to_chatgpt)(message, update, context)
 
-
-
 @sync_to_async
 def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -228,7 +224,6 @@ def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DE
     assert message is not None
 
     async_to_sync(send_message_to_chatgpt)(message, update, context)
-
 
 
 @sync_to_async
