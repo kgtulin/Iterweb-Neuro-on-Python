@@ -9,7 +9,7 @@ from pygments.util import ClassNotFound
 def highlight_code(code, lang, *args, **kwargs):
     if lang == 'latex':
         # Обработка блоков LaTeX
-        return f'$$ {code.strip()} $$'
+        return f'\\[ {code.strip()} \\]'
     
     try:
         # Получаем лексер по имени языка
@@ -37,52 +37,56 @@ def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
+# Плагин для обработки математических формул
+def latex_plugin(md):
+    def inline_latex(state, silent):
+        pos = state.pos
+        if state.src[pos:pos + 2] != '\\(':
+            return False
+
+        match = state.src.find('\\)', pos + 2)
+        if match == -1:
+            return False
+
+        if not silent:
+            token = state.push('latex_inline', 'math', 0)
+            token.content = state.src[pos + 2:match]
+
+        state.pos = match + 2
+        return True
+
+    def block_latex(state, startLine, endLine, silent):
+        pos = state.bMarks[startLine] + state.tShift[startLine]
+        max_pos = state.eMarks[startLine]
+
+        if state.src[pos:pos + 2] != '\\[':
+            return False
+
+        match = state.src.find('\\]', pos + 2)
+        if match == -1:
+            return False
+
+        if silent:
+            return True
+
+        state.line = startLine + 1
+
+        token = state.push('latex_block', 'math', 0)
+        token.block = True
+        token.content = state.src[pos + 2:match].strip()
+        token.map = [startLine, state.line]
+
+        return True
+
+    md.inline.ruler.after('escape', 'latex_inline', inline_latex)
+    md.block.ruler.before('fence', 'latex_block', block_latex)
+    md.add_render_rule('latex_inline', lambda tokens, idx, options, env: f'\\({tokens[idx].content}\\)')
+    md.add_render_rule('latex_block', lambda tokens, idx, options, env: f'<div class="latex-block">\\[{tokens[idx].content}\\]</div>')
+
 # Функция для рендеринга markdown
 def render_markdown(text):
     # Настраиваем парсер Markdown
-    md = MarkdownIt()
-
-    def latex_block_plugin(md):
-        def latex_block(state, startLine, endLine, silent):
-            pos = state.bMarks[startLine] + state.tShift[startLine]
-            max_pos = state.eMarks[startLine]
-
-            if state.src[pos:pos + 3] != '```':
-                return False
-
-            pos += 3
-            if state.src[pos:pos + 5] != 'latex':
-                return False
-
-            pos += 5
-            if silent:
-                return True
-
-            # Match end of block
-            nextLine = startLine
-            while nextLine < endLine:
-                nextLine += 1
-                if state.src[state.bMarks[nextLine]:state.eMarks[nextLine]].strip() == '```':
-                    break
-
-            state.line = nextLine + 1
-
-            token = state.push('latex_block', 'math', 0)
-            token.block = True
-            token.content = state.getLines(startLine + 1, nextLine, 0, True)
-            token.map = [startLine, state.line]
-
-            return True
-
-        md.block.ruler.before('fence', 'latex_block', latex_block)
-
-    def latex_block_renderer(tokens, idx, options, env):
-        token = tokens[idx]
-        return f'<div class="latex-block">$$ {token.content.strip()} $$</div>'
-
-    md.use(latex_block_plugin)
-    
-    md.add_render_rule('latex_block', latex_block_renderer)
+    md = MarkdownIt().use(latex_plugin)
 
     md.options['highlight'] = highlight_code
     result_html = md.render(text)
