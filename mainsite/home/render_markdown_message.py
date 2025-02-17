@@ -41,7 +41,7 @@ def render_markdown(text):
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     """
 
-    return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
+    return f"{mathjax_script}\n<style>{stylesheet}</style>\n{result_html}"
 
 def parse_math(state, silent):
     src = state.src[state.pos:]
