@@ -9,7 +9,7 @@ from pygments.util import ClassNotFound
 def highlight_code(code, lang, *args, **kwargs):
     if lang == 'latex':
         # Обработка блоков LaTeX
-        return f'$$ {code} $$'
+        return f'$$ {code.strip()} $$'
     
     try:
         # Получаем лексер по имени языка
@@ -55,9 +55,6 @@ def render_markdown(text):
                 return False
 
             pos += 5
-            if state.src[pos:pos + 3] != '\n$$' or state.src[state.eMarks[startLine] - 2:state.eMarks[startLine]] != '$$\n':
-                return False
-
             if silent:
                 return True
 
@@ -79,7 +76,12 @@ def render_markdown(text):
 
         md.block.ruler.before('fence', 'latex_block', latex_block)
 
+    def latex_block_renderer(tokens, idx, options, env, self):
+        token = tokens[idx]
+        return f'<div class="latex-block">$$ {token.content.strip()} $$</div>'
+
     md.use(latex_block_plugin)
+    md.renderer.rules['latex_block'] = latex_block_renderer
     md.options['highlight'] = highlight_code
     result_html = md.render(text)
 
