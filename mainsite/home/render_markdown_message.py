@@ -48,8 +48,8 @@ def render_markdown(text):
     # Экранируем символы подчеркивания в LaTeX формулах
     #text = escape_underscores(text)
 
-    text = text.replace('_', '\\_')
-    
+    text = re.sub(r'(?<!\\)_', r'\\_', text)
+
     # Настраиваем парсер Markdown
     md = MarkdownIt()
 
