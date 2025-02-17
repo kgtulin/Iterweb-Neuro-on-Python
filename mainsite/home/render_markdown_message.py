@@ -76,7 +76,7 @@ def render_markdown(text):
 
         md.block.ruler.before('fence', 'latex_block', latex_block)
 
-    def latex_block_renderer(tokens, idx, options, env, self):
+    def latex_block_renderer(tokens, idx, options, env):
         token = tokens[idx]
         return f'<div class="latex-block">$$ {token.content.strip()} $$</div>'
 
