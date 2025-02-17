@@ -98,7 +98,7 @@ def render_markdown(text):
 
     html_output = f"""
         <style>{stylesheet}</style>
-        <script>
+        <script type="text/javascript">
             MathJax = {{
                 tex: {{ inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] }},
                 svg: {{ fontCache: 'global' }}
@@ -106,6 +106,13 @@ def render_markdown(text):
         </script>
         <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
         {result_html}
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {{
+                if (typeof MathJax !== 'undefined') {{
+                    MathJax.typesetPromise();
+                }}
+            }});
+        </script>
     """
 
     return html_output
