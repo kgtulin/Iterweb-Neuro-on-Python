@@ -16,6 +16,8 @@ from telegram.ext import (Application, ApplicationBuilder, CallbackQueryHandler,
 
 from collections import namedtuple
 
+from home.markdown_validations import validate_markdown
+
 @sync_to_async
 def get_last_chatgpt_dialog(userId:int) -> ChatGPTDialog:
 
@@ -156,7 +158,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
     full_text = completion.choices[0].message.content or ""
 
     if full_text is not None:
-        async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
+        async_to_sync(registry_answer_from_chatgpt)(validate_markdown(full_text), user.telegram_id)
 
     try:
         async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
@@ -208,6 +210,8 @@ def continue_with_new_chatgpt_dialog(update: Update, context: ContextTypes.DEFAU
 
     async_to_sync(send_message_to_chatgpt)(message, update, context)
 
+
+
 @sync_to_async
 def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -224,6 +228,7 @@ def continue_with_exists_chatgpt_dialog(update: Update, context: ContextTypes.DE
     assert message is not None
 
     async_to_sync(send_message_to_chatgpt)(message, update, context)
+
 
 
 @sync_to_async
