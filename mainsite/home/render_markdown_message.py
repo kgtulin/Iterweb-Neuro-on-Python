@@ -29,9 +29,9 @@ def get_pygments_stylesheet(style_name='default'):
 
 def math_renderer(tokens, idx, options, env):
     """Рендерер для токена 'math_block'."""
-    token = tokens[idx]  # Здесь теперь точно `tokens` - это список
+    token = tokens[idx]
     content = token.content.strip()
-    return f'<p><script type="math/tex">{content}</script></p>'
+    return f'<p>\\[{content}\\]</p>'
 
 
 def math_plugin(md):
