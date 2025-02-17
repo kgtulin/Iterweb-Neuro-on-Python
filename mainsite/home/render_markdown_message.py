@@ -106,13 +106,15 @@ def render_markdown(text):
         </script>
         <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
         {result_html}
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {{
-                if (typeof MathJax !== 'undefined') {{
-                    MathJax.typesetPromise();
-                }}
-            }});
+        <script type="text/javascript">
+            document.addEventListener("DOMContentLoaded", function() {{
+            if (window.MathJax) {{
+               MathJax.startup.promise.then(() => {{
+                   MathJax.typeset();
+               }}).catch((err) => console.log('MathJax error: ', err));
+           }}
+           }});
         </script>
-    """
+        """
 
     return html_output
