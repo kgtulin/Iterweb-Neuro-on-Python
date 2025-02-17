@@ -86,8 +86,8 @@ def latex_plugin(md):
 
     md.inline.ruler.after('escape', 'latex_inline', inline_latex)
     md.block.ruler.before('fence', 'latex_block', block_latex)
-    md.renderer.rules['latex_inline'] = lambda tokens, idx, options, env, slf: f'\\({tokens[idx].content}\\)'
-    md.renderer.rules['latex_block'] = lambda tokens, idx, options, env, slf: f'<div class="latex-block">\\[{tokens[idx].content}\\]</div>'
+    md.renderer.rules['latex_inline'] = lambda tokens, idx, options, env, self: f'\\({tokens[idx].content}\\)'
+    md.renderer.rules['latex_block'] = lambda tokens, idx, options, env, self: f'<div class="latex-block">\\[{tokens[idx].content}\\]</div>'
 
 # Функция для рендеринга markdown
 def render_markdown(text):
@@ -113,5 +113,5 @@ def render_markdown(text):
     <script type="text/javascript" id="MathJax-script" async
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     """
- 
+
     return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
