@@ -29,14 +29,26 @@ def get_pygments_stylesheet(style_name='default'):
 
 def math_renderer(tokens, idx, options, env, self):
     """Рендер блочных формул MathJax."""
-    content = tokens[idx].content.strip()
-    return f'<div>\\[{content}\\]</div>'  # MathJax требует \[...\] в <div>
+    # Временно добавим отладочный вывод
+    print(f"Type of tokens: {type(tokens)}")
+    print(f"Tokens content: {tokens}")
+
+    # Предполагая, что tokens - это список и idx - допустимый индекс:
+    if isinstance(tokens, list) and isinstance(idx, int) and idx < len(tokens):
+        content = tokens[idx].content.strip()
+        return f'<div>\\[{content}\\]</div>'  # MathJax требует \[...\] в <div>
+    else:
+        raise TypeError("tokens не является списком или idx недействителен")
 
 def inline_math_renderer(tokens, idx, options, env, self):
     """Рендер inline-формул MathJax."""
-    content = tokens[idx].content.strip()
-    return f'${content}$'
-
+    # Аналогично для отладки этой функции
+    if isinstance(tokens, list) and isinstance(idx, int) and idx < len(tokens):
+        content = tokens[idx].content.strip()
+        return f'${content}$'
+    else:
+        raise TypeError("tokens не является списком или idx недействителен")
+    
 def math_plugin(md):
     """Плагин обработки LaTeX-формул."""
     def parse_math(state, silent):
