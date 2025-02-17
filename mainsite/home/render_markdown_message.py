@@ -9,7 +9,7 @@ from pygments.util import ClassNotFound
 def highlight_code(code, lang, *args, **kwargs):
     if lang == 'latex':
         # Обработка блоков LaTeX
-        return f'<pre class="hljs"><code>$$ {code} $$</code></pre>'
+        return f'<pre class="hljs"><code>{code}</code></pre>'
     
     try:
         # Получаем лексер по имени языка
@@ -42,11 +42,23 @@ def render_markdown(text):
     # Настраиваем парсер Markdown
     md = MarkdownIt()
     md.options['highlight'] = highlight_code
-    result_html =  md.render(text)
+    result_html = md.render(text)
 
     stylesheet = get_pygments_stylesheet('colorful')
     mathjax_script = """
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     """
 
     return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
