@@ -38,9 +38,9 @@ def escape_underscores(text):
     # Экранирование символа '_' в блоках $
     text = re.sub(r'(\$.+?\$)', lambda m: m.group(0).replace('_', '\\_'), text)
     # Экранирование символа '_' в блоках \(
-    text = re.sub(r'(\\\(.+?\\\))', lambda m: m.group(0).replace('_', '\\_'), text)
+    text = re.sub(r'(\\(.+?\\))', lambda m: m.group(0).replace('_', '\\_'), text)
     # Экранирование символа '_' в блоках \[
-    text = re.sub(r'(\\\[.+?\\\])', lambda m: m.group(0).replace('_', '\\_'), text)
+    text = re.sub(r'(\\[.+?\\])', lambda m: m.group(0).replace('_', '\\_'), text)
     return text
 
 # Получение CSS стилей для выбранной темы
