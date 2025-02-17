@@ -1,17 +1,11 @@
 from markdown_it import MarkdownIt
-from markdown_it.token import Token
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
 from pygments.util import ClassNotFound
-import re
 
 # Функция для подсветки синтаксиса
 def highlight_code(code, lang, *args, **kwargs):
-    if lang == 'latex':
-        # Обработка блоков LaTeX
-        return f'$$ {escape_underscores(code.strip())} $$'
-    
     try:
         # Получаем лексер по имени языка
         lexer = get_lexer_by_name(lang, stripall=True)
@@ -33,16 +27,6 @@ def escape_html(text):
     import html
     return html.escape(text)
 
-def escape_underscores(text):
-    """Экранирование символа '_' в формулах."""
-    # Экранирование символа '_' в блоках $
-    text = re.sub(r'(\$.+?\$)', lambda m: m.group(0).replace('_', '\\_'), text)
-    # Экранирование символа '_' в блоках \(
-    text = re.sub(r'(\\(.+?\\))', lambda m: m.group(0).replace('_', '\\_'), text)
-    # Экранирование символа '_' в блоках \[
-    text = re.sub(r'(\\[.+?\\])', lambda m: m.group(0).replace('_', '\\_'), text)
-    return text
-
 # Получение CSS стилей для выбранной темы
 def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
@@ -50,13 +34,13 @@ def get_pygments_stylesheet(style_name='default'):
 
 # Функция для рендеринга markdown
 def render_markdown(text):
-    # Экранируем символы подчеркивания в LaTeX формулах
-    text = escape_underscores(text)
-
     # Настраиваем парсер Markdown
     md = MarkdownIt()
-
-    result_html = md.render(text)
+    md.options['highlight'] = highlight_code
+    result_html =  md.render(text)
 
     stylesheet = get_pygments_stylesheet('colorful')
+
     return f"<style>{stylesheet}</style>\n{result_html}"
+
+    #return f"<style>{stylesheet}</style>\n{result_html}"
