@@ -1,53 +1,53 @@
-import re
 from markdown_it import MarkdownIt
+from markdown_it.token import Token
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
 from pygments.util import ClassNotFound
 
-
+# Функция для подсветки синтаксиса
 def highlight_code(code, lang, *args, **kwargs):
     if lang == 'latex':
-        return f'$$ {code.strip()} $$'
+        # Обработка блоков LaTeX
+        return f'$$ {escape_underscores(code.strip())} $$'
     
     try:
+        # Получаем лексер по имени языка
         lexer = get_lexer_by_name(lang, stripall=True)
     except ClassNotFound:
+        # Если язык не распознан, возвращаем текст без подсветки
         lexer = None
 
     if lexer:
+        # Подсвечиваем код с помощью Pygments
         formatter = HtmlFormatter(nowrap=True)
         return f'<pre class="hljs"><code>{highlight(code, lexer, formatter)}</code></pre>'
     else:
+        # Экранируем HTML для текстового вывода без подсветки
         escaped_code = escape_html(code)
         return f'<pre class="hljs"><code>{escaped_code}</code></pre>'
 
-
 def escape_html(text):
+    """Экранирование HTML-тэгов."""
     import html
     return html.escape(text)
 
+def escape_underscores(text):
+    """Экранирование символа '_' в формулах."""
+    import re
+    # Экранирование символа '_' только в блоках [] и ()
+    return re.sub(r'(\$.*?\$|\\\(.*?\\\)|\\\[.*?\\\])', lambda m: m.group(0).replace('_', '\\_'), text)
 
+# Получение CSS стилей для выбранной темы
 def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
-
-def escape_underscores_in_math(text):
-    def replacer(match):
-        return match.group(0).replace('_', '\\_')
-
-    # Escape underscores in each type of math block
-    text = re.sub(r'(?<=\$\$)(.*?)(?=\$\$)', replacer, text)  # $$...$$
-    text = re.sub(r'(?<=\\\[)(.*?)(?=\\\])', replacer, text)  # \[...\]
-    text = re.sub(r'(?<=\$)(.*?)(?=\$)', replacer, text)      # $...$
-    text = re.sub(r'(?<=\\\()(.*?)(?=\\\))', replacer, text)  # \(...\)
-    return text
-
-
+# Функция для рендеринга markdown
 def render_markdown(text):
-    text = escape_underscores_in_math(text)  # Escape '_' in math first
+    # Настраиваем парсер Markdown
     md = MarkdownIt()
+
     result_html = md.render(text)
 
     stylesheet = get_pygments_stylesheet('colorful')
