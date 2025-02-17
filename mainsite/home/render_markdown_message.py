@@ -4,6 +4,8 @@ from pygments.lexers import get_lexer_by_name
 from pygments.formatters import HtmlFormatter
 from pygments.util import ClassNotFound
 
+from home.tools import conlog
+
 def highlight_code(code, lang, *args, **kwargs):
     try:
         lexer = get_lexer_by_name(lang, stripall=True)
@@ -27,8 +29,15 @@ def get_pygments_stylesheet(style_name='default'):
 
 def math_renderer(tokens, idx, options, env, slf):
     """Рендерер для токена 'math_block'."""
-    token = tokens[idx]  # Теперь мы явно берём токен из списка
-    content = getattr(token, "content", "").strip()  # Безопасное получение контента
+    
+    conlog(f"tokens: {tokens}, type: {type(tokens)}")  # Отладка
+    conlog(f"idx: {idx}")  # Отладка
+
+    if not isinstance(tokens, list):
+        raise TypeError(f"Ожидался список токенов, получен {type(tokens)}")
+
+    token = tokens[idx]  # Попытка безопасно извлечь токен
+    content = getattr(token, "content", "").strip()  # Безопасное извлечение контента
     return f'<p><script type="math/tex">{content}</script></p>'
 
 
