@@ -1,3 +1,4 @@
+import re
 from markdown_it import MarkdownIt
 from pygments import highlight
 from pygments.lexers import get_lexer_by_name
@@ -32,8 +33,22 @@ def get_pygments_stylesheet(style_name='default'):
     formatter = HtmlFormatter(style=style_name)
     return formatter.get_style_defs('.hljs')
 
+def escape_underscores(text):
+    """Экранирование символа '_' в формулах."""
+    # Экранирование символа '_' в блоках $
+    text = re.sub(r'(\$.+?\$)', lambda m: m.group(0).replace('_', '\\_'), text)
+    # Экранирование символа '_' в блоках \(
+    text = re.sub(r'(\\(.+?\\))', lambda m: m.group(0).replace('_', '\\_'), text)
+    # Экранирование символа '_' в блоках \[
+    text = re.sub(r'(\\[.+?\\])', lambda m: m.group(0).replace('_', '\\_'), text)
+    return text
+
+
 # Функция для рендеринга markdown
 def render_markdown(text):
+
+    text = escape_underscores(text)
+
     # Настраиваем парсер Markdown
     md = MarkdownIt()
     md.options['highlight'] = highlight_code
