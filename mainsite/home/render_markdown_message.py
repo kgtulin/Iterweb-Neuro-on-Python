@@ -66,7 +66,7 @@ def render_markdown(text):
         <style>{stylesheet}</style>
         <script type="text/javascript">
             MathJax = {{
-                tex: {{ inlineMath: [['$', '$']], displayMath: [['$$', '$$']] }},
+                tex: {{ inlineMath: [['$', '$']], displayMath: [['\\[', '\\]']] }},
                 svg: {{ fontCache: 'global' }}
             }};
         </script>
