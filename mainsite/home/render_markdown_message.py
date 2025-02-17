@@ -53,28 +53,10 @@ def render_markdown(text):
     # Экранируем символы подчеркивания в LaTeX формулах
     text = escape_underscores(text)
 
-    #text = re.sub(r'(?<!\\)_', r'\\_', text)
-
     # Настраиваем парсер Markdown
     md = MarkdownIt()
 
     result_html = md.render(text)
 
     stylesheet = get_pygments_stylesheet('colorful')
-    mathjax_script = """
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']]
-            },
-            svg: {
-                fontCache: 'global'
-            }
-        };
-    </script>
-    <script type="text/javascript" id="MathJax-script" async
-      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    """
-
-    return f"<style>{stylesheet}</style>\n{mathjax_script}\n{result_html}"
+    return f"<style>{stylesheet}</style>\n{result_html}"
