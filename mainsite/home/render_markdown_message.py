@@ -81,7 +81,9 @@ def render_markdown(text):
         return f'<div class="latex-block">$$ {token.content.strip()} $$</div>'
 
     md.use(latex_block_plugin)
-    md.renderer.rules['latex_block'] = latex_block_renderer
+    
+    md.add_render_rule('latex_block', latex_block_renderer)
+
     md.options['highlight'] = highlight_code
     result_html = md.render(text)
 
