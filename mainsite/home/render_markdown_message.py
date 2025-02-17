@@ -46,7 +46,9 @@ def get_pygments_stylesheet(style_name='default'):
 # Функция для рендеринга markdown
 def render_markdown(text):
     # Экранируем символы подчеркивания в LaTeX формулах
-    text = escape_underscores(text)
+    #text = escape_underscores(text)
+
+    text = text.replace('_', '\\_')
     
     # Настраиваем парсер Markdown
     md = MarkdownIt()
