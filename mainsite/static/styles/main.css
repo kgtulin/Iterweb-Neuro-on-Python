@@ -1,6 +1,6 @@
 :root {
     --main-margin: 8px;
-    --main-font-size: 2em;
+    --main-font-size: 1.2em;
 }
 
 body {margin:0px; padding:0px; background-color: white; margin-left:var(--main-margin); margin-right: var(--main-margin); }
