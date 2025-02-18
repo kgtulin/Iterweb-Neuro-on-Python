@@ -45,7 +45,10 @@ div.site-header {
     min-height: 24px;
     background-color:black;
     color:white;
-    font-family: "Arial Black";
+
+    font-family: "Roboto";/*"Arial Black";*/
+    font-weight: bold;
+    
     font-size: var(--main-font-size);
     padding-top:6px;
     padding-left: 30px;
@@ -123,7 +126,7 @@ div.site-header {
     padding-bottom:10px;
     padding-bottom:5px;
     flex-basis:25px; background:black;
-    font-family: "Arial";
+    font-family: "Roboto";
     font-size:var(--main-font-size);
     color:white;
     text-align: center;
@@ -141,7 +144,8 @@ div.site-header {
 
 .block_header {
     color:white;
-    font-family: "Arial Black";
+    font-family: "Roboto";
+    font-weight: bold;
     font-size:calc(var(--main-font-size) - 0.25em );
     background-color:black;
     padding-left: 6px;
@@ -152,7 +156,7 @@ div.site-header {
 .block_body {
     border: 2px solid black;
     padding: 10px;
-    font-family: Arial;
+    font-family: "Roboto";
     font-size: var(--main-font-size);
 }
 
