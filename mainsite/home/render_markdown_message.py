@@ -44,11 +44,30 @@ def escape_underscores(text):
     return text
 
 def escape_latex_symbols(text):
-    # Экранирование необходимых символов
-    text = text.replace(r'\[', r'\\[')
-    text = text.replace(r'\]', r'\\]')
-    text = text.replace(r'\(', r'\\(')
-    text = text.replace(r'\)', r'\\)')
+    # Функция для экранирования текста вне блоков `...`
+    def escape_outside_blocks(match):
+        # Извлечение текста вне блоков ```
+        outside_block_text = match.group(1)
+        # Экранирование необходимых символов
+        outside_block_text = outside_block_text.replace(r'\[', r'\\[')
+        outside_block_text = outside_block_text.replace(r'\]', r'\\]')
+        outside_block_text = outside_block_text.replace(r'\(', r'\\(')
+        outside_block_text = outside_block_text.replace(r'\)', r'\\)')
+        return outside_block_text
+
+    # Регулярное выражение для поиска блока, заключенного в ```
+    blocks = re.findall(r'```.+?```', text, re.DOTALL)
+    marker = '@@@'
+    for i, block in enumerate(blocks):
+        text = text.replace(block, f"{marker}{i}{marker}")
+
+    # Выполняем экранирование на текстах вне блоков ```
+    text = re.sub(rf"(.*?)(?={marker}|$)", escape_outside_blocks, text, flags=re.DOTALL)
+
+    # Восстанавливаем оригинальные блоки из маркеров
+    for i, block in enumerate(blocks):
+        text = text.replace(f"{marker}{i}{marker}", block)
+    
     return text
 
 # Функция для рендеринга markdown
