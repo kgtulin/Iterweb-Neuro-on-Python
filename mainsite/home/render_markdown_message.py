@@ -43,11 +43,18 @@ def escape_underscores(text):
     text = re.sub(r'(\\[.+?\\])', lambda m: m.group(0).replace('_', '\\_'), text)
     return text
 
+def escape_latex_symbols(text):
+    # Экранирование необходимых символов
+    text = text.replace(r'\[', r'\\[')
+    text = text.replace(r'\]', r'\\]')
+    text = text.replace(r'\(', r'\\(')
+    text = text.replace(r'\)', r'\\)')
+    return text
 
 # Функция для рендеринга markdown
 def render_markdown(text):
 
-    text = escape_underscores(text)
+    text = escape_latex_symbols(escape_underscores(text))
 
     # Настраиваем парсер Markdown
     md = MarkdownIt()
