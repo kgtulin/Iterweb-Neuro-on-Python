@@ -230,7 +230,8 @@ def chatgpt_message(request:HttpRequest) -> HttpResponse:
 
     return render(request, 'home/chatgpt_message.html', {
         "server_data": {**SERVER_DATA},
-        "question": html.escape(message.question),
+        #"question": html.escape(message.question),
+        "question": render_markdown(message.question),
         "answer": render_markdown(message.answer)
     }) 
 
