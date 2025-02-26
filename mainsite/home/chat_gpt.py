@@ -132,6 +132,18 @@ def split_text(text, limit=4096):
     return parts
 
 
+
+def escape_markdown_v2(text):
+    """
+    Экранирует текст для использования в MarkdownV2.
+    """
+    escape_chars = [
+        '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'
+    ]
+    for char in escape_chars:
+        text = text.replace(char, '\\' + char)
+    return text
+
 @sync_to_async
 def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE):
 
@@ -159,7 +171,7 @@ def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, conte
         async_to_sync(registry_answer_from_chatgpt)(full_text, user.telegram_id)
 
     try:
-        async_to_sync(telegram_msg.edit_text)(full_text, parse_mode='Markdown')
+        async_to_sync(telegram_msg.edit_text)(escape_markdown_v2(full_text), parse_mode='MarkdownV2')
         
     except Exception as e:
         async_to_sync(context.bot.send_message)(user.telegram_id, text="Ошибка отправки данных, попробуйте позже: " + str(e))
