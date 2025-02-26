@@ -132,17 +132,24 @@ def split_text(text, limit=4096):
     return parts
 
 
-
 def escape_markdown_v2(text):
     """
-    Экранирует текст для использования в MarkdownV2.
+    Экранирует текст для использования в MarkdownV2, сохраняя возможность форматирования.
     """
-    escape_chars = [
+    # Список символов, которые всегда необходимо экранировать в любом контексте
+    special_chars = [
         '_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!'
     ]
-    for char in escape_chars:
-        text = text.replace(char, '\\' + char)
-    return text
+
+    # Экранирование всех специальных символов
+    escaped_text = ''
+    for char in text:
+        if char in special_chars:
+            escaped_text += '\\' + char
+        else:
+            escaped_text += char
+    return escaped_text
+
 
 @sync_to_async
 def send_message_to_chatgpt(message: ChatGPTDialogMessage, update: Update, context: ContextTypes.DEFAULT_TYPE):
